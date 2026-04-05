@@ -659,7 +659,7 @@ button{font:inherit}
 }
 
 .scroll-panel{
-  max-height:360px;
+  max-height:520px;
   overflow:auto;
   padding-right:4px;
 }
@@ -675,6 +675,231 @@ button{font:inherit}
 }
 .list-meta{
   margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+}
+.list-title{
+  font-size:15px;
+  font-weight:800;
+  line-height:1.55;
+  color:var(--navy);
+}
+.list-summary{
+  margin-top:8px;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--text);
+}
+.item-actions{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.detail-button{
+  border:none;
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  color:#fff;
+  background:linear-gradient(135deg, var(--navy), #31557b);
+}
+.detail-button.secondary{
+  background:linear-gradient(135deg, var(--teal), #2c8a90);
+}
+.portal-spotlight{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+  gap:12px;
+}
+.story-card{
+  border-radius:20px;
+  padding:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(250,242,231,.96));
+  border:1px solid rgba(217,204,183,.9);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:220px;
+}
+.story-kicker{
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:800;
+}
+.story-card h4{
+  font-size:18px;
+  line-height:1.45;
+  letter-spacing:-.03em;
+  color:var(--navy);
+}
+.story-card p{
+  font-size:14px;
+  line-height:1.7;
+  color:var(--text);
+}
+.story-footer{
+  margin-top:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+.story-meta{
+  font-size:12px;
+  color:var(--muted);
+}
+.topic-stack{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.topic-section{
+  border-radius:22px;
+  padding:16px;
+  background:rgba(255,250,241,.88);
+  border:1px solid rgba(217,204,183,.9);
+}
+.topic-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+}
+.topic-badge{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  padding:6px 10px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+.topic-title{
+  font-size:22px;
+  line-height:1.3;
+  letter-spacing:-.03em;
+  color:var(--navy);
+}
+.topic-count{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.topic-summary{
+  margin-top:10px;
+  font-size:14px;
+  line-height:1.75;
+  color:var(--text);
+}
+.topic-list{
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+}
+.topic-list .list-item:first-child{
+  padding-top:0;
+}
+.story-modal{
+  position:fixed;
+  inset:0;
+  z-index:30;
+}
+.story-modal[hidden]{
+  display:none;
+}
+.story-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(18,27,37,.54);
+  backdrop-filter:blur(4px);
+}
+.story-dialog{
+  position:relative;
+  width:min(680px, calc(100% - 24px));
+  max-height:min(84vh, 900px);
+  overflow:auto;
+  margin:6vh auto 0;
+  border-radius:28px;
+  padding:22px 20px 20px;
+  background:linear-gradient(180deg, #fffaf1 0%, #f8efe3 100%);
+  box-shadow:0 26px 64px rgba(10,16,23,.22);
+  border:1px solid rgba(217,204,183,.95);
+}
+.story-dialog-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+.story-dialog h3{
+  margin-top:12px;
+  font-size:24px;
+  line-height:1.45;
+  letter-spacing:-.04em;
+  color:var(--navy);
+}
+.story-dialog-summary{
+  margin-top:14px;
+  font-size:15px;
+  line-height:1.8;
+  color:var(--text);
+}
+.story-dialog-summary p + p{
+  margin-top:10px;
+}
+.story-dialog-actions{
+  margin-top:18px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.story-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:16px;
+  padding:12px 14px;
+  font-size:13px;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(135deg, var(--accent), #d4704b);
+  text-decoration:none;
+}
+.story-close{
+  border:none;
+  background:rgba(24,50,74,.08);
+  color:var(--navy);
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.story-dialog-meta{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+}
+.story-dialog-badge{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  padding:6px 10px;
+  background:var(--teal-soft);
+  color:var(--teal);
+  font-size:11px;
+  font-weight:800;
+}
+.panel-note{
+  margin-top:10px;
   font-size:12px;
   color:var(--muted);
 }
@@ -1017,6 +1242,22 @@ button{font:inherit}
           <div id="brief-body"></div>
         </article>
 
+        <article class="panel wide">
+          <div class="panel-head">
+            <h3>핵심 읽을거리</h3>
+            <span class="scope public">큐레이션</span>
+          </div>
+          <div id="spotlight-body" class="portal-spotlight"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <h3>주제별 모음</h3>
+            <span class="scope public">확장</span>
+          </div>
+          <div id="topics-body" class="topic-stack"></div>
+        </article>
+
         <article class="panel">
           <div class="panel-head">
             <h3>에이전트 뉴스</h3>
@@ -1091,6 +1332,22 @@ button{font:inherit}
   </div>
 </div>
 
+<div class="story-modal" id="story-modal" hidden>
+  <div class="story-backdrop" data-close-story="true"></div>
+  <div class="story-dialog" role="dialog" aria-modal="true" aria-labelledby="story-dialog-title">
+    <div class="story-dialog-head">
+      <span class="story-dialog-badge" id="story-dialog-badge">포털</span>
+      <button class="story-close" id="story-close" type="button">닫기</button>
+    </div>
+    <h3 id="story-dialog-title">상세 보기</h3>
+    <div class="story-dialog-meta" id="story-dialog-meta">-</div>
+    <div class="story-dialog-summary" id="story-dialog-summary"></div>
+    <div class="story-dialog-actions">
+      <a class="story-link" id="story-dialog-link" href="#" target="_blank" rel="noopener noreferrer">원문 열기</a>
+    </div>
+  </div>
+</div>
+
 <script>
 const FB = 'https://poskds-4ba60-default-rtdb.asia-southeast1.firebasedatabase.app';
 const PROXIES = [
@@ -1144,7 +1401,11 @@ const state = {
     newsItems: [],
     trendItems: [],
     communityItems: [],
-    youtubeItems: []
+    youtubeItems: [],
+    summary: '',
+    source: '',
+    topicSections: [],
+    voice_briefing: ''
   },
   meta: {
     lastSyncAt: null
@@ -1163,6 +1424,7 @@ let running = true;
 let tick = 0;
 let proxyIndex = 0;
 const INTERVAL_SEC = 30;
+const storyRegistry = new Map();
 
 function $(id) {
   return document.getElementById(id);
@@ -1299,6 +1561,259 @@ function multiLineParagraph(text) {
   const lines = textBlocks(text);
   if (!lines.length) return '<div class="empty">데이터 없음</div>';
   return lines.map(line => `<p>${escapeHtml(line)}</p>`).join('');
+}
+
+function normalizeFeedItem(item, sourceFallback = '') {
+  if (!item || typeof item !== 'object') return null;
+  const normalized = {
+    title: firstText(item.title, item.name, ''),
+    link: safeUrl(firstText(item.link, item.url, '')),
+    pubDate: firstText(item.pubDate, item.updated_at, item.updated, ''),
+    source: firstText(item.source, sourceFallback, ''),
+    summary: firstText(item.summary, item.description, item.content, ''),
+    traffic: firstText(item.traffic, '')
+  };
+  return normalized.title ? normalized : null;
+}
+
+function feedItemKey(item) {
+  const normalized = normalizeFeedItem(item);
+  if (!normalized) return '';
+  return `${normalized.link}|${normalized.title}|${normalized.source}`.toLowerCase();
+}
+
+function dedupeFeedItems(items, limit = 0) {
+  const out = [];
+  const seen = new Set();
+  (Array.isArray(items) ? items : []).forEach(item => {
+    const normalized = normalizeFeedItem(item);
+    if (!normalized) return;
+    const key = feedItemKey(normalized);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push(normalized);
+  });
+  return limit > 0 ? out.slice(0, limit) : out;
+}
+
+function summarizeTrend(item) {
+  if (!item) return '실시간 관심 키워드 흐름입니다.';
+  if (item.summary) return item.summary;
+  if (item.traffic) return `${item.title} 키워드가 실시간 관심 흐름에 올라 있습니다. 현재 표시된 트래픽은 ${item.traffic} 입니다.`;
+  return `${item.title} 키워드가 현재 화제 목록에 잡혔습니다.`;
+}
+
+function storySummary(item, fallback = '') {
+  const normalized = normalizeFeedItem(item) || {};
+  if (normalized.summary) return normalized.summary;
+  if (normalized.traffic) return summarizeTrend(normalized);
+  if (fallback) return fallback;
+  if (normalized.source) return `${normalized.source}에서 수집한 항목입니다. 자세한 내용은 원문에서 확인할 수 있습니다.`;
+  return '상세 요약을 아직 준비하지 못했습니다.';
+}
+
+function normalizeTopicSections(sections) {
+  return (Array.isArray(sections) ? sections : [])
+    .map(section => {
+      if (!section || typeof section !== 'object') return null;
+      const items = dedupeFeedItems(section.items || [], 12);
+      if (!items.length) return null;
+      return {
+        title: firstText(section.title, '추가 섹션'),
+        badge: firstText(section.badge, section.label, '주제'),
+        summary: firstText(section.summary, ''),
+        items
+      };
+    })
+    .filter(Boolean);
+}
+
+function buildFallbackTopicSections(feed) {
+  const fallback = [];
+  if (feed.newsItems.length) {
+    fallback.push({
+      title: 'AI 업계 심층',
+      badge: '뉴스',
+      summary: 'AI 코딩 도구, 에이전트, 모델 업데이트 중심으로 핵심 뉴스를 묶었습니다.',
+      items: feed.newsItems.slice(0, 12)
+    });
+  }
+  if (feed.communityItems.length) {
+    fallback.push({
+      title: '커뮤니티 체크',
+      badge: '커뮤니티',
+      summary: 'Hacker News, Reddit 등에서 실제 사용자가 반응한 글을 모았습니다.',
+      items: feed.communityItems.slice(0, 12)
+    });
+  }
+  if (feed.youtubeItems.length) {
+    fallback.push({
+      title: '유튜브 화제',
+      badge: '영상',
+      summary: '실사용기, 비교, 벤치마크, 워크플로우 영상을 먼저 보게 구성했습니다.',
+      items: feed.youtubeItems.slice(0, 12)
+    });
+  }
+  if (feed.trendItems.length) {
+    fallback.push({
+      title: '실시간 관심',
+      badge: '트렌드',
+      summary: '지금 올라오는 관심 키워드를 빠르게 훑어볼 수 있도록 정리했습니다.',
+      items: feed.trendItems.slice(0, 12).map(item => ({
+        ...item,
+        summary: summarizeTrend(item)
+      }))
+    });
+  }
+  return fallback;
+}
+
+function mergeFeedItems(primary, secondary, limit = 16) {
+  return dedupeFeedItems([...(primary || []), ...(secondary || [])], limit);
+}
+
+function mergeTopicSections(primary, secondary) {
+  const merged = new Map();
+  normalizeTopicSections(primary).forEach(section => {
+    merged.set(section.title, section);
+  });
+  normalizeTopicSections(secondary).forEach(section => {
+    if (!merged.has(section.title)) {
+      merged.set(section.title, section);
+      return;
+    }
+    const current = merged.get(section.title);
+    merged.set(section.title, {
+      ...current,
+      badge: firstText(current.badge, section.badge, '주제'),
+      summary: firstText(current.summary, section.summary, ''),
+      items: mergeFeedItems(current.items, section.items, 12)
+    });
+  });
+  return [...merged.values()];
+}
+
+function portalCounts(feed) {
+  return {
+    news: (feed && feed.newsItems ? feed.newsItems.length : 0),
+    community: (feed && feed.communityItems ? feed.communityItems.length : 0),
+    trend: (feed && feed.trendItems ? feed.trendItems.length : 0),
+    youtube: (feed && feed.youtubeItems ? feed.youtubeItems.length : 0),
+    sections: (feed && feed.topicSections ? feed.topicSections.length : 0)
+  };
+}
+
+function isPortalFeedSparse(feed) {
+  const counts = portalCounts(feed || {});
+  return (
+    counts.news < 10 ||
+    counts.community < 10 ||
+    counts.trend < 8 ||
+    counts.youtube < 8 ||
+    counts.sections < 4
+  );
+}
+
+function mergePortalFeeds(primary, secondary) {
+  const merged = {
+    source: [primary && primary.source, secondary && secondary.source].filter(Boolean).join(' + '),
+    summary: firstText(primary && primary.summary, secondary && secondary.summary, ''),
+    newsItems: mergeFeedItems(primary && primary.newsItems, secondary && secondary.newsItems, 18),
+    communityItems: mergeFeedItems(primary && primary.communityItems, secondary && secondary.communityItems, 18),
+    trendItems: mergeFeedItems(primary && primary.trendItems, secondary && secondary.trendItems, 12),
+    youtubeItems: mergeFeedItems(primary && primary.youtubeItems, secondary && secondary.youtubeItems, 16),
+    topicSections: mergeTopicSections(primary && primary.topicSections, secondary && secondary.topicSections),
+    voice_briefing: firstText(primary && primary.voice_briefing, secondary && secondary.voice_briefing, '')
+  };
+
+  if (!merged.topicSections.length) {
+    merged.topicSections = buildFallbackTopicSections(merged);
+  }
+  if (!merged.summary) {
+    merged.summary = `뉴스 ${merged.newsItems.length}건, 커뮤니티 ${merged.communityItems.length}건, 트렌드 ${merged.trendItems.length}건, 영상 ${merged.youtubeItems.length}건을 묶어 읽을거리를 보강했습니다.`;
+  }
+  return merged;
+}
+
+function storyRegistryKey(item) {
+  const normalized = normalizeFeedItem(item);
+  if (!normalized) return '';
+  return encodeURIComponent(`${normalized.link}|${normalized.title}|${normalized.source}`);
+}
+
+function rememberStory(item, context = '') {
+  const normalized = normalizeFeedItem(item) || {};
+  const record = {
+    ...normalized,
+    context: firstText(context, normalized.source, '포털'),
+    summary: storySummary(normalized)
+  };
+  const key = storyRegistryKey(record) || `story-${storyRegistry.size + 1}`;
+  storyRegistry.set(key, record);
+  return key;
+}
+
+function storyMetaText(item, fallbackSource = '') {
+  const normalized = normalizeFeedItem(item, fallbackSource) || {};
+  const parts = [
+    firstText(normalized.source, fallbackSource, ''),
+    normalized.pubDate ? formatDate(normalized.pubDate) : '',
+    normalized.traffic || ''
+  ].filter(Boolean);
+  return parts.join(' · ');
+}
+
+function renderStoryItem(item, options = {}) {
+  const normalized = normalizeFeedItem(item, options.sourceFallback);
+  if (!normalized) return '';
+  const key = rememberStory({ ...normalized, summary: storySummary(normalized, options.fallbackSummary) }, options.context);
+  return `
+    <div class="list-item story-item">
+      ${options.rank ? `
+        <div style="display:flex;align-items:flex-start;gap:10px;">
+          <span class="trend-rank">${options.rank}</span>
+          <div style="flex:1;min-width:0;">
+            <div class="list-title">${escapeHtml(normalized.title)}</div>
+            <div class="list-meta">${escapeHtml(storyMetaText(normalized, options.sourceFallback))}</div>
+            <div class="list-summary">${escapeHtml(storySummary(normalized, options.fallbackSummary))}</div>
+            <div class="item-actions">
+              <button class="detail-button" type="button" data-story-open="${key}">상세 보기</button>
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="list-title">${escapeHtml(normalized.title)}</div>
+        <div class="list-meta">${escapeHtml(storyMetaText(normalized, options.sourceFallback))}</div>
+        <div class="list-summary">${escapeHtml(storySummary(normalized, options.fallbackSummary))}</div>
+        <div class="item-actions">
+          <button class="detail-button" type="button" data-story-open="${key}">상세 보기</button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function closeStoryModal() {
+  $('story-modal').hidden = true;
+}
+
+function openStoryModal(key) {
+  const story = storyRegistry.get(key);
+  if (!story) return;
+  $('story-dialog-badge').textContent = firstText(story.context, story.source, '포털');
+  $('story-dialog-title').textContent = firstText(story.title, '상세 보기');
+  $('story-dialog-meta').textContent = storyMetaText(story, story.context) || '출처 정보 없음';
+  $('story-dialog-summary').innerHTML = multiLineParagraph(story.summary);
+  const link = $('story-dialog-link');
+  const href = safeUrl(story.link);
+  if (href === '#') {
+    link.hidden = true;
+    link.href = '#';
+  } else {
+    link.hidden = false;
+    link.href = href;
+  }
+  $('story-modal').hidden = false;
 }
 
 function keywordSummary(items) {
@@ -1508,6 +2023,7 @@ function renderHero() {
   const onlineApps = tiles.filter(tile => tile.online).length;
   const packStatus = state.core.packStatus || {};
   const latestPortal = firstText(
+    state.feeds.topicSections[0] && state.feeds.topicSections[0].items && state.feeds.topicSections[0].items[0] && state.feeds.topicSections[0].items[0].title,
     state.feeds.newsItems[0] && state.feeds.newsItems[0].title,
     state.feeds.communityItems[0] && state.feeds.communityItems[0].title,
     state.feeds.youtubeItems[0] && state.feeds.youtubeItems[0].title,
@@ -1567,6 +2083,7 @@ function renderSummaryStrip() {
     {
       label: 'Portal',
       value: shorten(firstText(
+        state.feeds.topicSections[0] && state.feeds.topicSections[0].title,
         state.feeds.newsItems[0] && state.feeds.newsItems[0].title,
         state.feeds.communityItems[0] && state.feeds.communityItems[0].title,
         '대기 중'
@@ -1687,29 +2204,34 @@ function renderBriefBody() {
   const communityItems = state.feeds.communityItems || [];
   const youtubeItems = state.feeds.youtubeItems || [];
   const trendItems = state.feeds.trendItems || [];
+  const topicSections = state.feeds.topicSections || [];
+  const feedSummary = state.feeds.summary || '';
+  const counts = portalCounts(state.feeds);
   const cards = [
     {
       tone: 'alert',
-      title: '에이전트 헤드라인',
-      text: newsItems.length
-        ? `${shorten(newsItems[0].title, 80)}${newsItems[1] ? ` / ${shorten(newsItems[1].title, 56)}` : ''}`
-        : 'Claude Code, Codex, 에이전트 뉴스 수집 중입니다.'
+      title: '포털 한눈 요약',
+      text: feedSummary || (
+        newsItems.length
+          ? `${shorten(newsItems[0].title, 80)}${newsItems[1] ? ` / ${shorten(newsItems[1].title, 56)}` : ''}`
+          : 'Claude Code, Codex, 에이전트 뉴스 수집 중입니다.'
+      )
     },
     {
       tone: 'signal',
-      title: '커뮤니티 체감',
-      text: communityItems.length
-        ? `${shorten(communityItems[0].title, 76)}${communityItems[0].source ? ` (${communityItems[0].source})` : ''}`
-        : 'Hacker News, Reddit 커뮤니티 글을 불러오는 중입니다.'
+      title: '현재 분량',
+      text: `뉴스 ${counts.news}건 · 커뮤니티 ${counts.community}건 · 트렌드 ${counts.trend}건 · 영상 ${counts.youtube}건 · 주제 ${counts.sections}개`
     },
     {
       tone: 'event',
-      title: '영상 / SNS 화제',
-      text: youtubeItems.length
-        ? `${shorten(youtubeItems[0].title, 76)}${trendItems[0] ? ` · 관심 키워드 ${shorten(trendItems[0].title, 22)}` : ''}`
-        : trendItems.length
-          ? `실시간 관심 키워드 ${shorten(trendItems[0].title, 40)} 중심으로 포털을 갱신합니다.`
-          : '유튜브와 실시간 관심 키워드를 불러오는 중입니다.'
+      title: '먼저 볼 섹션',
+      text: topicSections.length
+        ? topicSections.slice(0, 4).map(section => section.title).join(' / ')
+        : youtubeItems.length
+          ? `${shorten(youtubeItems[0].title, 76)}${trendItems[0] ? ` · 관심 키워드 ${shorten(trendItems[0].title, 22)}` : ''}`
+          : trendItems.length
+            ? `실시간 관심 키워드 ${shorten(trendItems[0].title, 40)} 중심으로 포털을 갱신합니다.`
+            : '유튜브와 실시간 관심 키워드를 불러오는 중입니다.'
     }
   ];
   if (!changed('brief-body', cards)) return;
@@ -1726,7 +2248,9 @@ function renderBriefBody() {
 
 function renderAiNewsBody() {
   const items = state.feeds.newsItems || [];
-  if (!changed('ai-news-body', items)) return;
+  const sections = state.feeds.topicSections || [];
+  const data = { items, sections };
+  if (!changed('ai-news-body', data)) return;
 
   if (!items.length) {
     $('ai-news-body').innerHTML = '<div class="empty">AI 뉴스 요약을 만들 수 있는 헤드라인이 아직 없습니다.</div>';
@@ -1744,11 +2268,96 @@ function renderAiNewsBody() {
       상위 헤드라인 ${Math.min(items.length, 5)}건을 기준으로 ${escapeHtml((keywords.join(' · ') || '핵심어 분석 중'))} 축이 반복됩니다.
       ${escapeHtml(tone)}
       ${flow ? `보조 이슈는 ${escapeHtml(flow)} 입니다.` : ''}
+      ${sections.length ? ` 추가로 ${escapeHtml(sections.slice(0, 4).map(section => section.title).join(' / '))} 섹션을 함께 읽으면 흐름을 더 빠르게 따라갈 수 있습니다.` : ''}
     </div>
     <div class="keyword-row">
       ${(keywords.length ? keywords : ['요약 대기']).map(keyword => `<span class="keyword-chip">${escapeHtml(keyword)}</span>`).join('')}
     </div>
+    <div class="panel-note">제목을 누르는 대신 아래의 상세 보기로 먼저 핵심 요약을 확인할 수 있습니다.</div>
   `;
+}
+
+function collectSpotlightItems() {
+  const featured = [];
+  (state.feeds.topicSections || []).forEach(section => {
+    if (section.items && section.items[0]) {
+      featured.push({
+        ...section.items[0],
+        context: section.title,
+        source: firstText(section.badge, section.items[0].source, section.title),
+        summary: storySummary(section.items[0], section.summary)
+      });
+    }
+  });
+  featured.push(...(state.feeds.newsItems || []).slice(0, 4).map(item => ({ ...item, context: '에이전트 뉴스' })));
+  featured.push(...(state.feeds.communityItems || []).slice(0, 2).map(item => ({ ...item, context: '커뮤니티 체크' })));
+  featured.push(...(state.feeds.youtubeItems || []).slice(0, 2).map(item => ({ ...item, context: '유튜브 화제' })));
+  const merged = [];
+  const seen = new Set();
+  featured.forEach(item => {
+    const normalized = normalizeFeedItem(item);
+    if (!normalized) return;
+    const key = feedItemKey(normalized);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    merged.push({ ...item, ...normalized });
+  });
+  return merged.slice(0, 8);
+}
+
+function renderSpotlightBody() {
+  const items = collectSpotlightItems();
+  if (!changed('spotlight-body', items)) return;
+
+  if (!items.length) {
+    $('spotlight-body').innerHTML = '<div class="empty">핵심 읽을거리를 아직 만들지 못했습니다.</div>';
+    return;
+  }
+
+  $('spotlight-body').innerHTML = items.map(item => {
+    const key = rememberStory(item, item.context || item.source || '포털');
+    return `
+      <article class="story-card">
+        <div class="story-kicker">${escapeHtml(firstText(item.context, item.source, '포털'))}</div>
+        <h4>${escapeHtml(item.title)}</h4>
+        <p>${escapeHtml(storySummary(item))}</p>
+        <div class="story-footer">
+          <div class="story-meta">${escapeHtml(storyMetaText(item, item.context || item.source || '포털'))}</div>
+          <button class="detail-button secondary" type="button" data-story-open="${key}">자세히</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderTopicsBody() {
+  const sections = state.feeds.topicSections || [];
+  if (!changed('topics-body', sections)) return;
+
+  if (!sections.length) {
+    $('topics-body').innerHTML = '<div class="empty">주제별 모음 데이터가 아직 없습니다.</div>';
+    return;
+  }
+
+  $('topics-body').innerHTML = sections.map(section => `
+    <section class="topic-section">
+      <div class="topic-top">
+        <div>
+          <div class="topic-badge">${escapeHtml(section.badge || '주제')}</div>
+          <div class="topic-title">${escapeHtml(section.title)}</div>
+        </div>
+        <div class="topic-count">${escapeHtml(String((section.items || []).length))}개</div>
+      </div>
+      <div class="topic-summary">${escapeHtml(firstText(section.summary, `${section.title} 관련 읽을거리를 모았습니다.`))}</div>
+      <div class="topic-list">
+        ${(section.items || []).slice(0, 10).map(item => renderStoryItem(item, {
+          sourceFallback: section.badge || section.title,
+          context: section.title,
+          fallbackSummary: section.summary
+        })).join('')}
+      </div>
+    </section>
+  `).join('');
 }
 
 function renderCommunityBody() {
@@ -1760,12 +2369,10 @@ function renderCommunityBody() {
     return;
   }
 
-  $('community-body').innerHTML = items.slice(0, 8).map(item => `
-    <div class="list-item">
-      <a href="${escapeHtml(safeUrl(item.link))}" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-      <div class="list-meta">${escapeHtml(item.source || '커뮤니티')} · ${escapeHtml(formatDate(item.pubDate))}</div>
-    </div>
-  `).join('');
+  $('community-body').innerHTML = items.slice(0, 12).map(item => renderStoryItem(item, {
+    sourceFallback: '커뮤니티',
+    context: '커뮤니티 체크'
+  })).join('');
 }
 
 function renderYoutubeBody() {
@@ -1777,12 +2384,10 @@ function renderYoutubeBody() {
     return;
   }
 
-  $('youtube-body').innerHTML = items.slice(0, 8).map(item => `
-    <div class="list-item">
-      <a href="${escapeHtml(safeUrl(item.link))}" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-      <div class="list-meta">${escapeHtml(item.source || 'YouTube')} · ${escapeHtml(formatDate(item.pubDate))}</div>
-    </div>
-  `).join('');
+  $('youtube-body').innerHTML = items.slice(0, 12).map(item => renderStoryItem(item, {
+    sourceFallback: 'YouTube',
+    context: '유튜브 화제'
+  })).join('');
 }
 
 function renderNewsBody() {
@@ -1794,12 +2399,10 @@ function renderNewsBody() {
     return;
   }
 
-  $('news-body').innerHTML = items.slice(0, 6).map(item => `
-    <div class="list-item">
-      <a href="${escapeHtml(safeUrl(item.link))}" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-      <div class="list-meta">${escapeHtml(formatDate(item.pubDate))}</div>
-    </div>
-  `).join('');
+  $('news-body').innerHTML = items.slice(0, 12).map(item => renderStoryItem(item, {
+    sourceFallback: '뉴스',
+    context: '에이전트 뉴스'
+  })).join('');
 }
 
 function renderTrendBody() {
@@ -1811,17 +2414,14 @@ function renderTrendBody() {
     return;
   }
 
-  $('sns-body').innerHTML = items.slice(0, 10).map((item, index) => `
-    <div class="list-item">
-      <div style="display:flex;align-items:flex-start">
-        <span class="trend-rank">${index + 1}</span>
-        <div>
-          <div style="font-size:14px;line-height:1.6">${escapeHtml(item.title)}</div>
-          <div class="list-meta">${escapeHtml(item.traffic || '트래픽 정보 없음')}</div>
-        </div>
-      </div>
-    </div>
-  `).join('');
+  $('sns-body').innerHTML = items.slice(0, 12).map((item, index) => renderStoryItem({
+    ...item,
+    summary: summarizeTrend(item)
+  }, {
+    sourceFallback: '트렌드',
+    context: '실시간 관심',
+    rank: index + 1
+  })).join('');
 }
 
 function buildClaudeUpdate(override) {
@@ -2031,6 +2631,8 @@ function renderAll() {
   renderOpsBody();
   renderBriefBody();
   renderAiNewsBody();
+  renderSpotlightBody();
+  renderTopicsBody();
   renderNewsBody();
   renderCommunityBody();
   renderTrendBody();
@@ -2203,13 +2805,19 @@ async function fetchYoutubeItems() {
 function normalizePortalFeed(feed) {
   if (!feed || typeof feed !== 'object') return null;
   const normalized = {
-    newsItems: Array.isArray(feed.newsItems) ? feed.newsItems : [],
-    trendItems: Array.isArray(feed.trendItems) ? feed.trendItems : [],
-    communityItems: Array.isArray(feed.communityItems) ? feed.communityItems : [],
-    youtubeItems: Array.isArray(feed.youtubeItems) ? feed.youtubeItems : [],
-    voice_briefing: typeof feed.voice_briefing === 'string' ? feed.voice_briefing : ''
+    source: firstText(feed.source, ''),
+    summary: firstText(feed.summary, ''),
+    newsItems: dedupeFeedItems(feed.newsItems || [], 18),
+    trendItems: dedupeFeedItems(feed.trendItems || [], 12),
+    communityItems: dedupeFeedItems(feed.communityItems || [], 18),
+    youtubeItems: dedupeFeedItems(feed.youtubeItems || [], 16),
+    topicSections: normalizeTopicSections(feed.topicSections || []),
+    voice_briefing: firstText(feed.voice_briefing, '')
   };
-  const total = normalized.newsItems.length + normalized.trendItems.length + normalized.communityItems.length + normalized.youtubeItems.length + (normalized.voice_briefing ? 1 : 0);
+  if (!normalized.topicSections.length) {
+    normalized.topicSections = buildFallbackTopicSections(normalized);
+  }
+  const total = normalized.newsItems.length + normalized.trendItems.length + normalized.communityItems.length + normalized.youtubeItems.length + normalized.topicSections.length + (normalized.voice_briefing ? 1 : 0);
   return total ? normalized : null;
 }
 
@@ -2226,18 +2834,23 @@ async function loadPortalFeedsFromPublicSources() {
     fetchYoutubeItems().catch(() => null)
   ]);
 
-  return normalizePortalFeed({
+  const fallbackFeed = normalizePortalFeed({
+    source: 'public-rss-fallback',
+    summary: 'Gemini 피드가 비어 있거나 부족할 때 공개 뉴스와 커뮤니티 피드로 읽을거리를 보강합니다.',
     newsItems,
     trendItems,
     communityItems,
     youtubeItems
   });
+  return fallbackFeed;
 }
 
 async function loadPortalFeeds() {
   const geminiFeed = await loadPortalFeedsFromGemini();
-  if (geminiFeed) return geminiFeed;
-  return loadPortalFeedsFromPublicSources();
+  if (!geminiFeed) return loadPortalFeedsFromPublicSources();
+  if (!isPortalFeedSparse(geminiFeed)) return geminiFeed;
+  const publicFeed = await loadPortalFeedsFromPublicSources().catch(() => null);
+  return publicFeed ? normalizePortalFeed(mergePortalFeeds(geminiFeed, publicFeed)) : geminiFeed;
 }
 
 async function loadCore() {
@@ -2271,10 +2884,13 @@ async function loadMedium() {
   if (attendance) state.medium.attendance = attendance;
   if (settle) state.medium.settle = settle;
   if (portalFeeds) {
+    state.feeds.summary = portalFeeds.summary || '';
+    state.feeds.source = portalFeeds.source || '';
     state.feeds.newsItems = portalFeeds.newsItems;
     state.feeds.trendItems = portalFeeds.trendItems;
     state.feeds.communityItems = portalFeeds.communityItems;
     state.feeds.youtubeItems = portalFeeds.youtubeItems;
+    state.feeds.topicSections = portalFeeds.topicSections || [];
     state.feeds.voice_briefing = portalFeeds.voice_briefing || '';
 
     const btn = $('voice-brief-btn');
@@ -2379,6 +2995,19 @@ $('refresh-now').addEventListener('click', () => {
   poll();
 });
 
+$('story-close').addEventListener('click', closeStoryModal);
+
+document.addEventListener('click', event => {
+  const openButton = event.target.closest('[data-story-open]');
+  if (openButton) {
+    openStoryModal(openButton.dataset.storyOpen);
+    return;
+  }
+  if (event.target.closest('[data-close-story]')) {
+    closeStoryModal();
+  }
+});
+
 document.querySelectorAll('[data-tab-button]').forEach(button => {
   button.addEventListener('click', () => {
     const nextTab = button.dataset.tabButton;
@@ -2396,6 +3025,12 @@ document.addEventListener('visibilitychange', () => {
     running = true;
     tick = 0;
     poll();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('story-modal').hidden) {
+    closeStoryModal();
   }
 });
 

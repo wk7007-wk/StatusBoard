@@ -13,6 +13,8 @@
   - 현황판 본문
   - `/monitor`, `/packhelper/*` Firebase 경로와 외부 뉴스/트렌드 RSS를 직접 조회
   - `PORTAL_FEED_PATH=/packhelper/ai_portal_feed` 가 채워지면 Gemini/Firebase 소스를 우선 사용
+  - Gemini 피드가 빈약하면 공개 RSS를 자동으로 섞어 분량을 보강
+  - `topicSections` 를 실제로 렌더링하고, 기사/영상/커뮤니티 항목은 앱 안의 상세 모달을 먼저 띄운 뒤 원문 링크로 넘김
 - `../refresh_ai_portal_feed.js`
   - Gemini API 또는 공개 RSS를 이용해 `/packhelper/ai_portal_feed` 를 갱신하는 수집기
   - 현재는 `gemini-3.1-flash-lite-preview` 1회 시도 후 실패하면 공개 피드 fallback 으로 마감
@@ -33,4 +35,5 @@
 3. 상단 탭으로 `앱 관련 / AI 포털 / 개인` 전환
 4. WebView JS가 Firebase와 외부 RSS를 주기적으로 fetch
 5. AI 포털 탭은 `/packhelper/ai_portal_feed` 가 있으면 그 피드를 우선 쓰고, 없거나 부족하면 Google News, HN RSS, Reddit RSS, Google Trends 기반 공개 피드를 합쳐서 보강
-6. 30초 간격 자동 갱신 + 상단 수동 새로고침 버튼 제공
+6. `topicSections` 와 핵심 읽을거리 카드로 긴 읽을거리를 먼저 보여주고, 상세 보기는 앱 내 모달에서 처리
+7. 30초 간격 자동 갱신 + 상단 수동 새로고침 버튼 제공

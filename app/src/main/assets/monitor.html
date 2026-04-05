@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>현황판</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f4ecde;
+  --bg-soft:#eadfcd;
+  --paper:#fffaf1;
+  --paper-strong:#fff4e4;
+  --line:#d9ccb7;
+  --text:#1b2431;
+  --muted:#6c7280;
+  --navy:#18324a;
+  --accent:#c45b33;
+  --accent-soft:#f6d7c9;
+  --teal:#1e6a6f;
+  --teal-soft:#d8efee;
+  --gold:#9a6a17;
+  --gold-soft:#f3e2b7;
+  --green:#257348;
+  --green-soft:#d9ecdf;
+  --red:#b8442b;
+  --red-soft:#f5d6cf;
+  --private:#f7ede1;
+  --shadow:0 18px 48px rgba(55,39,17,.10);
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --radius-md:16px;
+}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top left, rgba(196,91,51,.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(30,106,111,.16), transparent 26%),
+    linear-gradient(180deg, #f8f1e6 0%, var(--bg) 44%, #efe4d3 100%);
+  color:var(--text);
+  font-family:"Avenir Next","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(24,50,74,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24,50,74,.035) 1px, transparent 1px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.45), transparent 72%);
+}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+
+.page{
+  width:min(1320px, calc(100% - 28px));
+  margin:20px auto 36px;
+  position:relative;
+  z-index:1;
+}
+
+.hero{
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.08), transparent 46%),
+    linear-gradient(135deg, #f8f1e6 0%, var(--bg) 55%, #fffaf1 100%);
+  color:var(--navy);
+  border-radius:var(--radius-xl);
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:minmax(0, 1.5fr) minmax(260px, .95fr);
+  gap:14px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  right:-72px;
+  top:-86px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
+}
+.hero-kicker{
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(247,239,228,.68);
+  margin-bottom:12px;
+}
+.hero-title-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.hero h1{
+  font-size:clamp(30px, 6vw, 44px);
+  letter-spacing:-.04em;
+  line-height:.95;
+}
+.live-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:700;
+  background:rgba(255,255,255,.12);
+  color:#f7efe4;
+}
+.live-chip::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#81e9b0;
+  box-shadow:0 0 0 5px rgba(129,233,176,.12);
+}
+.hero-summary{
+  font-size:15px;
+  line-height:1.7;
+  max-width:64ch;
+  color:rgba(247,239,228,.88);
+}
+.hero-side{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+}
+.hero-actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.clock-card{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  padding:18px 18px 16px;
+  backdrop-filter:blur(10px);
+}
+.clock-label{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  color:rgba(247,239,228,.62);
+}
+.clock-date{
+  margin-top:8px;
+  font-size:13px;
+  color:rgba(247,239,228,.8);
+}
+.clock-time{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:-.05em;
+  margin:6px 0 12px;
+}
+.connection{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:#f7efe4;
+}
+.sync-note{
+  margin-top:10px;
+  font-size:12px;
+  line-height:1.5;
+  color:rgba(247,239,228,.78);
+}
+.online-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  display:inline-block;
+  background:#cfb49a;
+}
+.online-dot.on{
+  background:#81e9b0;
+  box-shadow:0 0 0 5px rgba(129,233,176,.12);
+}
+.online-dot.off{
+  background:#f2a08f;
+  box-shadow:0 0 0 5px rgba(242,160,143,.12);
+}
+.privacy-toggle{
+  border:none;
+  border-radius:18px;
+  padding:14px 16px;
+  font-size:14px;
+  font-weight:800;
+  text-align:left;
+  cursor:pointer;
+  color:#f7efe4;
+  background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.14);
+}
+.privacy-toggle strong{
+  display:block;
+  font-size:15px;
+  margin-bottom:4px;
+}
+.privacy-toggle span{
+  display:block;
+  font-size:12px;
+  line-height:1.5;
+  color:rgba(247,239,228,.78);
+}
+.refresh-button{
+  border:none;
+  border-radius:16px;
+  padding:12px 16px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  color:#163048;
+  background:linear-gradient(135deg, #f7efe4, #efd8c2);
+  box-shadow:0 10px 24px rgba(10,16,23,.12);
+}
+.refresh-button:active{
+  transform:translateY(1px);
+}
+.voice-button{
+  border:none;
+  border-radius:16px;
+  padding:12px 16px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  color:#fff;
+  background:linear-gradient(135deg, var(--teal), #2c8a90);
+  box-shadow:0 10px 24px rgba(30,106,111,.15);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.voice-button:active{
+  transform:translateY(1px);
+}
+.voice-button.speaking{
+  background:linear-gradient(135deg, var(--red), #d45a40);
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+.voice-button{
+  border:none;
+  border-radius:16px;
+  padding:12px 16px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  color:#fff;
+  background:linear-gradient(135deg, var(--teal), #2c8a90);
+  box-shadow:0 10px 24px rgba(30,106,111,.15);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.voice-button:active{
+  transform:translateY(1px);
+}
+.voice-button.speaking{
+  background:linear-gradient(135deg, var(--red), #d45a40);
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.tab-bar{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:10px;
+}
+.tab-button{
+  border:none;
+  border-radius:20px;
+  padding:14px 16px;
+  text-align:left;
+  cursor:pointer;
+  background:rgba(255,250,241,.78);
+  border:1px solid rgba(217,204,183,.88);
+  color:var(--muted);
+  box-shadow:0 10px 26px rgba(55,39,17,.05);
+}
+.tab-button strong{
+  display:block;
+  font-size:15px;
+  color:var(--navy);
+}
+.tab-button span{
+  display:block;
+  margin-top:4px;
+  font-size:12px;
+  line-height:1.5;
+}
+.tab-button.active{
+  background:linear-gradient(135deg, #163048, #204867);
+  border-color:rgba(24,50,74,.45);
+}
+.tab-button.active strong,
+.tab-button.active span{
+  color:#f7efe4;
+}
+.tab-pane{
+  display:none;
+}
+.tab-pane.active{
+  display:block;
+}
+
+.summary-strip{
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+  gap:12px;
+}
+.summary-card{
+  background:rgba(255,250,241,.82);
+  border:1px solid rgba(217,204,183,.88);
+  border-radius:20px;
+  padding:16px 15px;
+  box-shadow:0 10px 26px rgba(55,39,17,.06);
+}
+.summary-label{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.summary-value{
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-.05em;
+  color:var(--navy);
+}
+.summary-value small{
+  font-size:13px;
+  color:var(--muted);
+  margin-left:4px;
+}
+.summary-note{
+  margin-top:6px;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
+}
+
+.band{margin-top:28px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:end;
+  margin-bottom:12px;
+}
+.section-kicker{
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.section-head h2{
+  font-size:28px;
+  letter-spacing:-.04em;
+}
+.section-meta{
+  max-width:42ch;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--muted);
+  text-align:right;
+}
+
+.panel{
+  background:rgba(255,250,241,.92);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  box-shadow:0 12px 30px rgba(55,39,17,.06);
+}
+.panel.sensitive{
+  background:rgba(247,237,225,.94);
+}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.panel-head h3{
+  font-size:18px;
+  letter-spacing:-.03em;
+}
+.scope{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.scope.public{background:var(--teal-soft);color:var(--teal)}
+.scope.ops{background:var(--gold-soft);color:var(--gold)}
+.scope.private{background:var(--red-soft);color:var(--red)}
+
+.board-grid{
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  gap:14px;
+}
+.board-grid > .panel{grid-column:span 4}
+.board-grid > .panel.wide{grid-column:span 6}
+
+.apps-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(185px, 1fr));
+  gap:12px;
+}
+.app-tile{
+  border-radius:20px;
+  padding:15px 14px 14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(252,245,235,.96));
+  border:1px solid rgba(217,204,183,.9);
+  border-left:6px solid var(--app-accent, var(--navy));
+  box-shadow:0 10px 24px rgba(55,39,17,.05);
+}
+.app-tile.offline{
+  opacity:.84;
+}
+.app-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+  margin-bottom:14px;
+}
+.app-name-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.app-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.app-dot.on{background:var(--green);box-shadow:0 0 0 5px rgba(37,115,72,.10)}
+.app-dot.off{background:var(--red);box-shadow:0 0 0 5px rgba(184,68,43,.08)}
+.app-name{
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+.app-kind{
+  font-size:11px;
+  padding:5px 8px;
+  border-radius:999px;
+  background:rgba(24,50,74,.08);
+  color:var(--navy);
+  white-space:nowrap;
+}
+.app-sub{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.app-version{
+  margin-top:10px;
+  font-size:22px;
+  font-weight:800;
+  color:var(--navy);
+  letter-spacing:-.05em;
+}
+.app-version small{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+  margin-left:6px;
+}
+.chip-row{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.mini-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border-radius:999px;
+  padding:6px 9px;
+  font-size:11px;
+  font-weight:700;
+  background:#f4e8d5;
+  color:#53462f;
+}
+.mini-chip.alert{
+  background:var(--red-soft);
+  color:var(--red);
+}
+.mini-chip.ok{
+  background:var(--green-soft);
+  color:var(--green);
+}
+
+.cluster{
+  border-top:1px solid rgba(217,204,183,.8);
+  padding-top:14px;
+  margin-top:14px;
+}
+.cluster:first-child{
+  border-top:none;
+  padding-top:0;
+  margin-top:0;
+}
+.cluster-title{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.pill-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:999px;
+  background:#f6ead7;
+  font-size:12px;
+  font-weight:700;
+}
+.status-pill .tiny-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+}
+.status-pill .tiny-dot.on{background:var(--green)}
+.status-pill .tiny-dot.off{background:var(--red)}
+
+.metric-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.metric-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+  font-size:14px;
+}
+.metric-row + .metric-row{
+  padding-top:10px;
+  border-top:1px dashed rgba(217,204,183,.85);
+}
+.metric-label{
+  color:var(--muted);
+}
+.metric-value{
+  text-align:right;
+  font-weight:800;
+}
+.metric-value.em{
+  color:var(--navy);
+  font-size:18px;
+  letter-spacing:-.04em;
+}
+.metric-value.good{color:var(--green)}
+.metric-value.bad{color:var(--red)}
+.metric-value.warn{color:var(--gold)}
+
+.brief-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.brief-card{
+  border-radius:18px;
+  padding:14px;
+  background:#fbf3e6;
+  border:1px solid rgba(217,204,183,.82);
+}
+.brief-card strong{
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+  letter-spacing:-.02em;
+}
+.brief-card p{
+  font-size:14px;
+  line-height:1.65;
+  color:var(--text);
+}
+.brief-card.alert strong{color:var(--accent)}
+.brief-card.signal strong{color:var(--teal)}
+.brief-card.event strong{color:var(--gold)}
+
+.summary-lead{
+  font-size:18px;
+  font-weight:800;
+  line-height:1.45;
+  letter-spacing:-.03em;
+  color:var(--navy);
+}
+.summary-copy{
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--text);
+}
+.keyword-row{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.keyword-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  background:var(--teal-soft);
+  color:var(--teal);
+  font-size:11px;
+  font-weight:800;
+}
+
+.scroll-panel{
+  max-height:360px;
+  overflow:auto;
+  padding-right:4px;
+}
+.list-item{
+  padding:12px 0;
+  border-bottom:1px solid rgba(217,204,183,.78);
+}
+.list-item:last-child{border-bottom:none}
+.list-item a{
+  display:block;
+  font-size:14px;
+  line-height:1.6;
+}
+.list-meta{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+}
+.trend-rank{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  margin-right:10px;
+  font-size:12px;
+  font-weight:800;
+  background:var(--gold-soft);
+  color:var(--gold);
+}
+
+.updates-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:12px;
+}
+.update-card{
+  border-radius:20px;
+  padding:15px 14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(250,242,231,.96));
+  border:1px solid rgba(217,204,183,.9);
+}
+.update-head{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:flex-start;
+  margin-bottom:10px;
+}
+.update-title{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+.update-time{
+  font-size:11px;
+  color:var(--muted);
+  text-align:right;
+}
+.update-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:10px;
+}
+.update-item{
+  position:relative;
+  padding-left:14px;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--text);
+}
+.update-item::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.58em;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.update-foot{
+  margin-top:12px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.private-band{position:relative}
+.private-veil{
+  display:none;
+  border:1px dashed rgba(184,68,43,.32);
+  border-radius:20px;
+  padding:18px;
+  background:rgba(255,250,241,.72);
+  color:var(--red);
+  font-size:14px;
+  font-weight:700;
+}
+.private-hidden #private-grid{display:none}
+.private-hidden .private-veil{display:block}
+
+.row-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.person-row{
+  border-radius:16px;
+  padding:12px 12px;
+  background:rgba(255,250,241,.74);
+  border:1px solid rgba(217,204,183,.86);
+}
+.person-name{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.person-sub{
+  margin-top:6px;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--muted);
+}
+
+.settle-head{
+  margin-bottom:12px;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.settle-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(108px, 1fr));
+  gap:10px;
+}
+.settle-item{
+  border-radius:18px;
+  padding:14px 12px;
+  background:rgba(255,250,241,.78);
+  border:1px solid rgba(217,204,183,.86);
+}
+.settle-name{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.settle-amt{
+  margin-top:8px;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.04em;
+  color:var(--navy);
+}
+
+.crash-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.crash-item{
+  border-radius:16px;
+  padding:14px 14px;
+  background:#fff7ef;
+  border:1px solid rgba(217,204,183,.9);
+  border-left:5px solid var(--red);
+}
+.crash-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+  margin-bottom:8px;
+}
+.crash-app{
+  font-size:14px;
+  font-weight:800;
+  color:var(--red);
+}
+.crash-time{
+  font-size:12px;
+  color:var(--muted);
+}
+.crash-msg{
+  font-size:13px;
+  line-height:1.6;
+  color:var(--text);
+}
+
+.empty{
+  border-radius:16px;
+  padding:16px;
+  text-align:center;
+  font-size:14px;
+  color:var(--muted);
+  background:rgba(255,255,255,.55);
+  border:1px dashed rgba(217,204,183,.9);
+}
+
+@media (max-width:1120px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .section-meta{text-align:left}
+  .board-grid > .panel,
+  .board-grid > .panel.wide{grid-column:span 6}
+}
+@media (max-width:760px){
+  .page{width:min(100% - 18px, 1320px);margin:10px auto 28px}
+  .hero{padding:18px 16px}
+  .clock-time{font-size:30px}
+  .tab-bar{grid-template-columns:1fr}
+  .section-head h2{font-size:24px}
+  .board-grid{grid-template-columns:1fr}
+  .board-grid > .panel,
+  .board-grid > .panel.wide{grid-column:auto}
+}
+</style>
+</head>
+<body class="private-hidden">
+<div class="page">
+  <header class="hero">
+    <div class="hero-main">
+      <div class="hero-kicker">Operations Board</div>
+      <div class="hero-title-row">
+        <h1>현황판</h1>
+        <div class="live-chip" id="live-chip">LIVE</div>
+      </div>
+      <p class="hero-summary" id="hero-summary">앱 상태와 AI 포털, 개인 영역을 탭으로 나눠 한 화면에서 관리합니다.</p>
+    </div>
+    <div class="hero-side">
+      <div class="clock-card">
+        <div class="clock-label">Current Time</div>
+        <div class="clock-date" id="update-date">--</div>
+        <div class="clock-time" id="update-time">--:--:--</div>
+        <div class="connection">
+          <span class="online-dot" id="online-dot"></span>
+          <span id="online-text">연결 확인 중</span>
+        </div>
+        <div class="sync-note" id="sync-note">데이터 동기화 대기</div>
+      </div>
+      <div class="hero-actions">
+        <button class="privacy-toggle" id="toggle-private" type="button">
+          <strong id="privacy-title">민감 정보 보기</strong>
+          <span id="privacy-copy">출퇴근, 업무, 정산은 기본으로 숨겨 둡니다.</span>
+        </button>
+        <button class="refresh-button" id="refresh-now" type="button">지금 새로고침</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="현황판 탭">
+    <button class="tab-button" data-tab-button="apps" type="button">
+      <strong>앱 관련</strong>
+      <span>상태, 운영 코어, 에이전트 변경, 크래시</span>
+    </button>
+    <button class="tab-button" data-tab-button="ai" type="button">
+      <strong>AI 포털</strong>
+      <span>Claude Code, Codex, 커뮤니티, SNS, 유튜브</span>
+    </button>
+    <button class="tab-button" data-tab-button="personal" type="button">
+      <strong>개인</strong>
+      <span>출퇴근, 업무, 정산 같은 민감 정보</span>
+    </button>
+  </nav>
+
+  <div class="tab-pane" data-tab-pane="apps">
+    <section class="summary-strip" id="summary-strip"></section>
+
+    <section class="band">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">App Boards</div>
+          <h2>앱별 상황판</h2>
+        </div>
+        <p class="section-meta">앱과 기기별 버전, 최근 활동, 핵심 상태를 한 장으로 압축합니다.</p>
+      </div>
+      <div class="panel">
+        <div id="apps-board" class="apps-grid"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Operations</div>
+          <h2>앱 운영</h2>
+        </div>
+        <p class="section-meta">주문 파이프라인, 앱 코어 상태, 에이전트 업데이트와 크래시를 운영 화면으로 묶었습니다.</p>
+      </div>
+      <div class="board-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>운영 코어</h3>
+            <span class="scope ops">운영</span>
+          </div>
+          <div id="ops-body"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <h3>에이전트 업데이트</h3>
+            <span class="scope ops">업데이트</span>
+          </div>
+          <div id="updates-body" class="updates-grid"></div>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-head">
+            <h3>크래시 로그</h3>
+            <span class="scope ops">모니터링</span>
+          </div>
+          <div id="crash-body"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="tab-pane" data-tab-pane="ai">
+    <section class="band">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">AI Portal</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <h2>AI 포털</h2>
+            <button class="voice-button" id="voice-brief-btn" type="button" hidden>
+              <span>🔊</span>
+              <span id="voice-btn-text">브리핑 듣기</span>
+            </button>
+          </div>
+        </div>
+        <p class="section-meta">Claude Code, Codex, 에이전트 트렌드, 커뮤니티, SNS, 유튜브 화제만 따로 모았습니다.</p>
+      </div>
+      <div class="board-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>AI 뉴스 요약</h3>
+            <span class="scope public">AI</span>
+          </div>
+          <div id="ai-news-body"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>포털 브리핑</h3>
+            <span class="scope public">요약</span>
+          </div>
+          <div id="brief-body"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>에이전트 뉴스</h3>
+            <span class="scope public">뉴스</span>
+          </div>
+          <div id="news-body" class="scroll-panel"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>커뮤니티 체크</h3>
+            <span class="scope public">커뮤니티</span>
+          </div>
+          <div id="community-body" class="scroll-panel"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>SNS / 실시간 관심</h3>
+            <span class="scope public">SNS</span>
+          </div>
+          <div id="sns-body" class="scroll-panel"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>유튜브 화제</h3>
+            <span class="scope public">영상</span>
+          </div>
+          <div id="youtube-body" class="scroll-panel"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="tab-pane" data-tab-pane="personal">
+    <section class="band private-band" id="private-band">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Private</div>
+          <h2>민감 정보</h2>
+        </div>
+        <p class="section-meta">직원 이름이 포함될 수 있는 출퇴근, 업무, 정산은 별도 구역으로 감쌌습니다.</p>
+      </div>
+      <div class="private-veil" id="private-veil">민감 정보가 숨겨져 있습니다. 우측 상단 버튼으로 표시할 수 있습니다.</div>
+      <div class="board-grid" id="private-grid">
+        <article class="panel sensitive">
+          <div class="panel-head">
+            <h3>출퇴근 / 근무표</h3>
+            <span class="scope private">민감</span>
+          </div>
+          <div id="schedule-body"></div>
+        </article>
+
+        <article class="panel sensitive">
+          <div class="panel-head">
+            <h3>업무 체크</h3>
+            <span class="scope private">민감</span>
+          </div>
+          <div id="task-body"></div>
+        </article>
+
+        <article class="panel sensitive">
+          <div class="panel-head">
+            <h3>정산</h3>
+            <span class="scope private">민감</span>
+          </div>
+          <div id="settle-body"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const FB = 'https://poskds-4ba60-default-rtdb.asia-southeast1.firebasedatabase.app';
+const PROXIES = [
+  'https://api.allorigins.win/raw?url=',
+  'https://api.codetabs.com/v1/proxy?quest=',
+  'https://corsproxy.io/?url='
+];
+const LOCAL_PRIVATE_KEY = 'dashboard_private_hidden';
+const LOCAL_TAB_KEY = 'dashboard_active_tab';
+const PORTAL_FEED_PATH = '/packhelper/ai_portal_feed';
+const CODEX_RELEASE_DATE = '2026-04-04';
+const DEFAULT_CODEX_NOTES = [
+  '현황판을 앱별 상황판 중심 레이아웃으로 재구성했습니다.',
+  '외부 뉴스와 민감 정보를 섹션으로 분리했습니다.',
+  'Claude Code, OpenClaw, Codex 업데이트 카드를 한 화면에 추가했습니다.'
+];
+const APP_SPECS = {
+  packhelper: { label: 'PackHelper', kind: '서브PC', accent: '#18324a' },
+  posdelay: { label: 'PosDelay', kind: '폰 앱', accent: '#c45b33' },
+  deliveryhelper: { label: 'DeliveryHelper', kind: '폰 앱', accent: '#1e6a6f' },
+  banktotal: { label: 'BankTotal', kind: '폰 앱', accent: '#9a6a17' },
+  storebot: { label: 'StoreBot', kind: '카카오봇', accent: '#61723a' },
+  apisniff: { label: 'ApiSniff', kind: '폰 앱', accent: '#6f5a7b' }
+};
+
+const state = {
+  core: {
+    monitor: null,
+    packStatus: null,
+    heartbeat: null,
+    aiApps: null,
+    storebotAppHeartbeat: null,
+    storebotPhoneHeartbeat: null
+  },
+  medium: {
+    storebotSummary: null,
+    attendance: null,
+    settle: null
+  },
+  slow: {
+    weatherCache: null,
+    sportsSummary: null,
+    claudeMemoryStorebot: null,
+    claudeMemoryInfra: null,
+    dashboardCompleted: null,
+    codeVersion: null,
+    storebotCodeVersion: null,
+    agentUpdates: null
+  },
+  feeds: {
+    newsItems: [],
+    trendItems: [],
+    communityItems: [],
+    youtubeItems: []
+  },
+  meta: {
+    lastSyncAt: null
+  }
+};
+
+const renderCache = {};
+const uiState = {
+  privateHidden: localStorage.getItem(LOCAL_PRIVATE_KEY) !== 'false',
+  activeTab: ['apps', 'ai', 'personal'].includes(localStorage.getItem(LOCAL_TAB_KEY))
+    ? localStorage.getItem(LOCAL_TAB_KEY)
+    : 'apps'
+};
+
+let running = true;
+let tick = 0;
+let proxyIndex = 0;
+const INTERVAL_SEC = 30;
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function changed(key, data) {
+  const json = JSON.stringify(data);
+  if (renderCache[key] === json) return false;
+  renderCache[key] = json;
+  return true;
+}
+
+function escapeHtml(value) {
+  if (value == null) return '';
+  const div = document.createElement('div');
+  div.textContent = String(value);
+  return div.innerHTML;
+}
+
+function safeUrl(url) {
+  if (typeof url !== 'string') return '#';
+  return /^(https?:\/\/|\/)/.test(url) ? url : '#';
+}
+
+function toDate(value) {
+  if (value == null || value === '') return null;
+  if (value instanceof Date) return isNaN(value) ? null : value;
+  if (typeof value === 'number') return new Date(value > 1e12 ? value : value * 1000);
+  if (typeof value === 'string') {
+    let source = value.trim();
+    if (/^\d+$/.test(source)) return toDate(Number(source));
+    if (source.includes(' ') && !source.includes('T')) source = source.replace(' ', 'T');
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(source)) source += '+09:00';
+    const parsed = new Date(source);
+    return isNaN(parsed) ? null : parsed;
+  }
+  return null;
+}
+
+function timeAgo(value) {
+  const date = toDate(value);
+  if (!date) return '기록 없음';
+  const diff = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (diff < 0) return '방금';
+  if (diff < 60) return `${diff}초 전`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전`;
+  return `${Math.floor(diff / 86400)}일 전`;
+}
+
+function formatDate(value) {
+  const date = toDate(value);
+  if (!date) return '--';
+  return date.toLocaleString('ko-KR', {
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+}
+
+function formatTime(value) {
+  const date = toDate(value);
+  if (!date) return '--';
+  return date.toLocaleTimeString('ko-KR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+}
+
+function formatMoney(value) {
+  const amount = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(amount)) return '--';
+  return `${amount.toLocaleString('ko-KR')}원`;
+}
+
+function isFresh(value, minutes) {
+  const date = toDate(value);
+  return !!date && (Date.now() - date.getTime()) < minutes * 60 * 1000;
+}
+
+function shortHash(value) {
+  if (!value) return '-';
+  const text = String(value);
+  return text.length > 12 ? text.slice(0, 7) : text;
+}
+
+function shortDevice(value) {
+  if (!value) return '기기 미상';
+  const parts = String(value).trim().split(/\s+/);
+  return parts[parts.length - 1] || String(value);
+}
+
+function todayKst() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + (9 * 60 - now.getTimezoneOffset()) * 60000);
+  return kst.toISOString().slice(0, 10);
+}
+
+function firstText(...values) {
+  for (const value of values) {
+    if (typeof value === 'string' && value.trim()) return value.trim();
+    if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+    if (value instanceof Date && !isNaN(value)) return value.toISOString();
+  }
+  return '';
+}
+
+function textBlocks(value) {
+  if (!value) return [];
+  return String(value)
+    .split('\n')
+    .map(line => line.replace(/^[\-\*\s]+/, '').trim())
+    .filter(Boolean);
+}
+
+function shorten(value, max = 90) {
+  const text = String(value || '').trim();
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
+function countCrashes(crashes) {
+  if (!crashes) return 0;
+  return Array.isArray(crashes) ? crashes.length : Object.keys(crashes).length;
+}
+
+function metricRow(label, value, tone = '') {
+  return `<div class="metric-row"><div class="metric-label">${escapeHtml(label)}</div><div class="metric-value ${tone}">${escapeHtml(value)}</div></div>`;
+}
+
+function multiLineParagraph(text) {
+  const lines = textBlocks(text);
+  if (!lines.length) return '<div class="empty">데이터 없음</div>';
+  return lines.map(line => `<p>${escapeHtml(line)}</p>`).join('');
+}
+
+function keywordSummary(items) {
+  const stopwords = new Set([
+    '뉴스', '속보', '경제', '오늘', '관련', '기자', '정부', '산업', '시장', '분석',
+    '대한', '국내', '최신', '이슈', '한국', '중국', '미국', '기업', '공개'
+  ]);
+  const counts = new Map();
+  items.forEach(item => {
+    const title = String(item.title || '').replace(/\s+-\s+.*$/, '');
+    const tokens = title.match(/[가-힣A-Za-z0-9+#]+/g) || [];
+    tokens.forEach(token => {
+      const normalized = token.toUpperCase() === 'AI' ? 'AI' : token;
+      const key = normalized.toLowerCase();
+      if ((normalized.length < 2 && normalized !== 'AI') || stopwords.has(normalized) || stopwords.has(key)) return;
+      counts.set(normalized, (counts.get(normalized) || 0) + 1);
+    });
+  });
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(entry => entry[0]);
+}
+
+function inferTone(items) {
+  const joined = items.map(item => item.title).join(' ');
+  const plus = ['상승', '호조', '확대', '성장', '증가', '개선', '투자'];
+  const minus = ['하락', '우려', '규제', '감소', '둔화', '충격', '악화'];
+  const positive = plus.filter(word => joined.includes(word)).length;
+  const negative = minus.filter(word => joined.includes(word)).length;
+  if (positive > negative) return '긍정 이슈 비중이 조금 더 큽니다.';
+  if (negative > positive) return '리스크 언급 비중이 조금 더 큽니다.';
+  return '헤드라인이 혼조라 단기 방향성은 중립입니다.';
+}
+
+function extractChangeBullets(markdown, limit = 3) {
+  if (!markdown) return [];
+  const lines = String(markdown).split('\n').map(line => line.trim());
+  const hits = [];
+  let inHistory = false;
+
+  for (const line of lines) {
+    if (line.startsWith('### 변경이력')) {
+      inHistory = true;
+      continue;
+    }
+    if (inHistory && (line.startsWith('## ') || line.startsWith('---'))) {
+      inHistory = false;
+    }
+    if (inHistory && line.startsWith('- ')) hits.push(line.slice(2).trim());
+  }
+
+  if (!hits.length) {
+    lines.forEach(line => {
+      if (line.startsWith('- ')) hits.push(line.slice(2).trim());
+    });
+  }
+
+  return [...new Set(hits)].filter(Boolean).slice(0, limit);
+}
+
+function getAiStats(aiApps) {
+  if (!aiApps || typeof aiApps !== 'object') {
+    return { total: 0, activeApps: 0, top: '기록 없음' };
+  }
+  let total = 0;
+  let activeApps = 0;
+  let topName = '기록 없음';
+  let topCount = 0;
+
+  Object.entries(aiApps).forEach(([appName, actions]) => {
+    if (!actions || typeof actions !== 'object') return;
+    let appTotal = 0;
+    Object.values(actions).forEach(action => {
+      appTotal += action && action.count ? action.count : 0;
+    });
+    if (appTotal > 0) activeApps += 1;
+    total += appTotal;
+    if (appTotal > topCount) {
+      topCount = appTotal;
+      topName = appName;
+    }
+  });
+
+  return { total, activeApps, top: topName };
+}
+
+function getDashboardCompletedStats() {
+  const completed = state.slow.dashboardCompleted;
+  if (!completed || typeof completed !== 'object') {
+    return { count: 0, latest: null };
+  }
+  const values = Object.values(completed);
+  const latest = values
+    .map(item => toDate(item && item.ts))
+    .filter(Boolean)
+    .sort((a, b) => b.getTime() - a.getTime())[0] || null;
+  return { count: values.length, latest };
+}
+
+function collectAppTiles() {
+  const monitor = state.core.monitor || {};
+  const tiles = [];
+
+  Object.keys(monitor).forEach(key => {
+    if (key === 'main_pc') return;
+    const spec = APP_SPECS[key] || { label: key, kind: '앱', accent: '#18324a' };
+    const status = monitor[key] && monitor[key].status ? monitor[key].status : {};
+    const online = isFresh(firstText(status.lastActive, status.ts), 30);
+    const crashCount = countCrashes(monitor[key] && monitor[key].crashes);
+    const facts = [];
+
+    if (status.enabled !== undefined) facts.push(status.enabled ? '활성' : '비활성');
+    if (status.auto_mode !== undefined) facts.push(status.auto_mode ? '자동 모드' : '수동 모드');
+    if (status.order_count !== undefined) facts.push(`주문 ${status.order_count}`);
+    if (status.sdk !== undefined) facts.push(`SDK ${status.sdk}`);
+    if (crashCount) facts.push(`크래시 ${crashCount}`);
+
+    tiles.push({
+      key,
+      label: spec.label,
+      kind: spec.kind,
+      accent: spec.accent,
+      online,
+      version: shortHash(status.version || '버전 없음'),
+      updated: firstText(status.lastActive, status.ts),
+      device: shortDevice(status.device),
+      facts
+    });
+  });
+
+  if (state.core.packStatus || (state.core.heartbeat && state.core.heartbeat.sub_pc)) {
+    const packStatus = state.core.packStatus || {};
+    const subHeartbeat = state.core.heartbeat ? state.core.heartbeat.sub_pc : null;
+    const updated = firstText(
+      subHeartbeat && subHeartbeat.ts,
+      packStatus.updated_at,
+      packStatus.last_update
+    );
+    const facts = [];
+    if (packStatus.connected !== undefined) facts.push(packStatus.connected ? 'SSE 연결' : 'SSE 끊김');
+    if (packStatus.main_pc_connected !== undefined) facts.push(packStatus.main_pc_connected ? '메인PC 연결' : '메인PC 끊김');
+    if (packStatus.order_count !== undefined) facts.push(`주문 ${packStatus.order_count}`);
+    if (packStatus.capture_count !== undefined) facts.push(`캡처 ${packStatus.capture_count}`);
+    tiles.unshift({
+      key: 'packhelper',
+      label: APP_SPECS.packhelper.label,
+      kind: APP_SPECS.packhelper.kind,
+      accent: APP_SPECS.packhelper.accent,
+      online: isFresh(updated, 10),
+      version: packStatus.version || state.slow.codeVersion || '기록 없음',
+      updated,
+      device: '서브PC',
+      facts
+    });
+  }
+
+  return tiles.sort((a, b) => {
+    if (a.online !== b.online) return a.online ? -1 : 1;
+    return a.label.localeCompare(b.label);
+  });
+}
+
+function renderClock() {
+  const now = new Date();
+  $('update-date').textContent = now.toLocaleDateString('ko-KR', {
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short'
+  });
+  $('update-time').textContent = now.toLocaleTimeString('ko-KR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+  $('online-dot').className = `online-dot ${navigator.onLine ? 'on' : 'off'}`;
+  $('online-text').textContent = navigator.onLine ? '네트워크 연결됨' : '오프라인';
+  $('sync-note').textContent = state.meta.lastSyncAt
+    ? `마지막 데이터 갱신 ${formatDate(state.meta.lastSyncAt)}`
+    : '데이터 동기화 대기';
+}
+
+function applyPrivacyState() {
+  document.body.classList.toggle('private-hidden', uiState.privateHidden);
+  $('privacy-title').textContent = uiState.privateHidden ? '민감 정보 보기' : '민감 정보 숨기기';
+  $('privacy-copy').textContent = uiState.privateHidden
+    ? '출퇴근, 업무, 정산은 기본으로 숨겨 둡니다.'
+    : '민감 구역을 현재 펼쳐 두었습니다.';
+}
+
+function applyTabState() {
+  document.querySelectorAll('[data-tab-button]').forEach(button => {
+    const active = button.dataset.tabButton === uiState.activeTab;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', String(active));
+  });
+  document.querySelectorAll('[data-tab-pane]').forEach(pane => {
+    const active = pane.dataset.tabPane === uiState.activeTab;
+    pane.classList.toggle('active', active);
+    pane.hidden = !active;
+  });
+}
+
+function renderHero() {
+  const tiles = collectAppTiles();
+  const onlineApps = tiles.filter(tile => tile.online).length;
+  const packStatus = state.core.packStatus || {};
+  const latestPortal = firstText(
+    state.feeds.newsItems[0] && state.feeds.newsItems[0].title,
+    state.feeds.communityItems[0] && state.feeds.communityItems[0].title,
+    state.feeds.youtubeItems[0] && state.feeds.youtubeItems[0].title,
+    'AI 포털 준비 중'
+  );
+
+  const data = {
+    onlineApps,
+    totalApps: tiles.length,
+    orderCount: packStatus.order_count || 0,
+    captureCount: packStatus.capture_count || 0,
+    latestPortal,
+    privateHidden: uiState.privateHidden
+  };
+  if (!changed('hero', data)) return;
+
+  $('hero-summary').textContent =
+    `${onlineApps}/${tiles.length || 0}개 앱이 최근 신호를 보냈고, 주문 ${packStatus.order_count || 0}건·캡처 ${packStatus.capture_count || 0}건이 연결되어 있습니다. AI 포털은 "${shorten(latestPortal, 60)}" 기준으로 갱신합니다. 민감 정보는 ${uiState.privateHidden ? '분리·숨김' : '분리·표시'} 상태입니다.`;
+  $('live-chip').textContent = onlineApps > 0 ? 'LIVE' : 'WAIT';
+}
+
+function renderSummaryStrip() {
+  const tiles = collectAppTiles();
+  const packStatus = state.core.packStatus || {};
+  const aiStats = getAiStats(state.core.aiApps);
+  const summary = state.medium.storebotSummary || {};
+  const attendanceCount = state.medium.attendance && typeof state.medium.attendance === 'object'
+    ? Object.keys(state.medium.attendance).length
+    : 0;
+  const data = {
+    tiles,
+    packStatus,
+    aiStats,
+    alerts: summary.alerts || '',
+    weather: summary.weather || '',
+    privateHidden: uiState.privateHidden,
+    attendanceCount
+  };
+  if (!changed('summary-strip', data)) return;
+
+  $('summary-strip').innerHTML = [
+    {
+      label: 'Apps',
+      value: `${tiles.filter(tile => tile.online).length}/${tiles.length || 0}`,
+      note: '최근 신호 기준 라이브 앱 수'
+    },
+    {
+      label: 'Orders',
+      value: `${packStatus.order_count || 0}`,
+      note: `캡처 ${packStatus.capture_count || 0}건`
+    },
+    {
+      label: 'AI',
+      value: `${aiStats.total}`,
+      note: `활동 앱 ${aiStats.activeApps} · 최다 ${aiStats.top}`
+    },
+    {
+      label: 'Portal',
+      value: shorten(firstText(
+        state.feeds.newsItems[0] && state.feeds.newsItems[0].title,
+        state.feeds.communityItems[0] && state.feeds.communityItems[0].title,
+        '대기 중'
+      ), 22),
+      note: 'AI 포털 주요 이슈'
+    },
+    {
+      label: 'Private',
+      value: uiState.privateHidden ? '숨김' : '표시',
+      note: attendanceCount ? `오늘 기록 ${attendanceCount}건` : '민감 구역 별도 분리'
+    }
+  ].map(card => `
+    <div class="summary-card">
+      <div class="summary-label">${escapeHtml(card.label)}</div>
+      <div class="summary-value">${escapeHtml(card.value)}</div>
+      <div class="summary-note">${escapeHtml(card.note)}</div>
+    </div>
+  `).join('');
+}
+
+function renderAppsBoard() {
+  const tiles = collectAppTiles();
+  if (!changed('apps-board', tiles)) return;
+
+  if (!tiles.length) {
+    $('apps-board').innerHTML = '<div class="empty">앱 상태 데이터가 아직 없습니다.</div>';
+    return;
+  }
+
+  $('apps-board').innerHTML = tiles.map(tile => `
+    <div class="app-tile ${tile.online ? 'online' : 'offline'}" style="--app-accent:${tile.accent}">
+      <div class="app-head">
+        <div>
+          <div class="app-name-wrap">
+            <span class="app-dot ${tile.online ? 'on' : 'off'}"></span>
+            <span class="app-name">${escapeHtml(tile.label)}</span>
+          </div>
+          <div class="app-sub">${escapeHtml(tile.device)} · ${escapeHtml(timeAgo(tile.updated))}</div>
+        </div>
+        <div class="app-kind">${escapeHtml(tile.kind)}</div>
+      </div>
+      <div class="app-version">${escapeHtml(tile.version)}<small>${tile.online ? '정상' : '지연'}</small></div>
+      <div class="chip-row">
+        ${tile.facts.length ? tile.facts.map(fact => `<span class="mini-chip">${escapeHtml(fact)}</span>`).join('') : '<span class="mini-chip">추가 상태 없음</span>'}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderOpsBody() {
+  const monitor = state.core.monitor || {};
+  const mainStatus = monitor.main_pc && monitor.main_pc.status ? monitor.main_pc.status : null;
+  const services = mainStatus && mainStatus.services ? mainStatus.services : {};
+  const packStatus = state.core.packStatus || {};
+  const aiStats = getAiStats(state.core.aiApps);
+  const appHb = state.core.storebotAppHeartbeat;
+  const phoneHb = state.core.storebotPhoneHeartbeat;
+  const subHb = state.core.heartbeat && state.core.heartbeat.sub_pc ? state.core.heartbeat.sub_pc : null;
+  const data = {
+    mainStatus,
+    packStatus,
+    aiStats,
+    appHb,
+    phoneHb,
+    subHb
+  };
+  if (!changed('ops-body', data)) return;
+
+  const serviceNames = {
+    fire_capture: '캡처',
+    gate_engine: '게이트',
+    sitebot: 'SiteBot',
+    storebot_server: 'StoreBot',
+    sports: 'Sports'
+  };
+
+  const serviceHtml = Object.keys(services).length
+    ? Object.entries(services).map(([key, value]) => `
+        <span class="status-pill">
+          <span class="tiny-dot ${value && value.alive ? 'on' : 'off'}"></span>
+          ${escapeHtml(serviceNames[key] || key)}
+        </span>
+      `).join('')
+    : '<div class="empty">메인PC 서비스 데이터 없음</div>';
+
+  const html = `
+    <div class="cluster">
+      <div class="cluster-title">메인PC 서비스</div>
+      <div class="pill-grid">${serviceHtml}</div>
+    </div>
+    <div class="cluster">
+      <div class="cluster-title">주문 파이프라인</div>
+      <div class="metric-list">
+        ${metricRow('메인PC 최근', mainStatus ? timeAgo(mainStatus.ts) : '데이터 없음', mainStatus && isFresh(mainStatus.ts, 5) ? 'good' : 'bad')}
+        ${metricRow('서브PC 최근', subHb ? timeAgo(subHb.ts) : '데이터 없음', subHb && isFresh(subHb.ts, 10) ? 'good' : 'bad')}
+        ${metricRow('주문', `${packStatus.order_count || 0}건`, 'em')}
+        ${metricRow('캡처', `${packStatus.capture_count || 0}건`, 'em')}
+        ${metricRow('메인PC 연결', packStatus.main_pc_connected ? '정상' : '끊김', packStatus.main_pc_connected ? 'good' : 'bad')}
+      </div>
+    </div>
+    <div class="cluster">
+      <div class="cluster-title">AI / 카카오봇</div>
+      <div class="metric-list">
+        ${metricRow('AI 활동 합계', `${aiStats.total}건`, 'em')}
+        ${metricRow('활동 앱', `${aiStats.activeApps}개`, '')}
+        ${metricRow('최다 앱', aiStats.top, '')}
+        ${metricRow('카카오 앱 하트비트', appHb ? timeAgo(appHb.ts) : '데이터 없음', appHb && isFresh(appHb.ts, 10) ? 'good' : 'bad')}
+        ${metricRow('폰 브리지 하트비트', phoneHb ? timeAgo(phoneHb.ts) : '데이터 없음', phoneHb && isFresh(phoneHb.ts, 10) ? 'good' : 'bad')}
+      </div>
+    </div>
+  `;
+
+  $('ops-body').innerHTML = html;
+}
+
+function renderBriefBody() {
+  const newsItems = state.feeds.newsItems || [];
+  const communityItems = state.feeds.communityItems || [];
+  const youtubeItems = state.feeds.youtubeItems || [];
+  const trendItems = state.feeds.trendItems || [];
+  const cards = [
+    {
+      tone: 'alert',
+      title: '에이전트 헤드라인',
+      text: newsItems.length
+        ? `${shorten(newsItems[0].title, 80)}${newsItems[1] ? ` / ${shorten(newsItems[1].title, 56)}` : ''}`
+        : 'Claude Code, Codex, 에이전트 뉴스 수집 중입니다.'
+    },
+    {
+      tone: 'signal',
+      title: '커뮤니티 체감',
+      text: communityItems.length
+        ? `${shorten(communityItems[0].title, 76)}${communityItems[0].source ? ` (${communityItems[0].source})` : ''}`
+        : 'Hacker News, Reddit 커뮤니티 글을 불러오는 중입니다.'
+    },
+    {
+      tone: 'event',
+      title: '영상 / SNS 화제',
+      text: youtubeItems.length
+        ? `${shorten(youtubeItems[0].title, 76)}${trendItems[0] ? ` · 관심 키워드 ${shorten(trendItems[0].title, 22)}` : ''}`
+        : trendItems.length
+          ? `실시간 관심 키워드 ${shorten(trendItems[0].title, 40)} 중심으로 포털을 갱신합니다.`
+          : '유튜브와 실시간 관심 키워드를 불러오는 중입니다.'
+    }
+  ];
+  if (!changed('brief-body', cards)) return;
+
+  $('brief-body').innerHTML = `<div class="brief-list">${
+    cards.map(card => `
+      <div class="brief-card ${card.tone}">
+        <strong>${escapeHtml(card.title)}</strong>
+        ${multiLineParagraph(card.text)}
+      </div>
+    `).join('')
+  }</div>`;
+}
+
+function renderAiNewsBody() {
+  const items = state.feeds.newsItems || [];
+  if (!changed('ai-news-body', items)) return;
+
+  if (!items.length) {
+    $('ai-news-body').innerHTML = '<div class="empty">AI 뉴스 요약을 만들 수 있는 헤드라인이 아직 없습니다.</div>';
+    return;
+  }
+
+  const keywords = keywordSummary(items);
+  const lead = shorten(items[0].title, 88);
+  const flow = items.slice(1, 3).map(item => shorten(item.title, 44)).join(' / ');
+  const tone = inferTone(items);
+
+  $('ai-news-body').innerHTML = `
+    <div class="summary-lead">${escapeHtml(lead)}</div>
+    <div class="summary-copy">
+      상위 헤드라인 ${Math.min(items.length, 5)}건을 기준으로 ${escapeHtml((keywords.join(' · ') || '핵심어 분석 중'))} 축이 반복됩니다.
+      ${escapeHtml(tone)}
+      ${flow ? `보조 이슈는 ${escapeHtml(flow)} 입니다.` : ''}
+    </div>
+    <div class="keyword-row">
+      ${(keywords.length ? keywords : ['요약 대기']).map(keyword => `<span class="keyword-chip">${escapeHtml(keyword)}</span>`).join('')}
+    </div>
+  `;
+}
+
+function renderCommunityBody() {
+  const items = state.feeds.communityItems || [];
+  if (!changed('community-body', items)) return;
+
+  if (!items.length) {
+    $('community-body').innerHTML = '<div class="empty">커뮤니티 글을 불러오지 못했습니다.</div>';
+    return;
+  }
+
+  $('community-body').innerHTML = items.slice(0, 8).map(item => `
+    <div class="list-item">
+      <a href="${escapeHtml(safeUrl(item.link))}" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+      <div class="list-meta">${escapeHtml(item.source || '커뮤니티')} · ${escapeHtml(formatDate(item.pubDate))}</div>
+    </div>
+  `).join('');
+}
+
+function renderYoutubeBody() {
+  const items = state.feeds.youtubeItems || [];
+  if (!changed('youtube-body', items)) return;
+
+  if (!items.length) {
+    $('youtube-body').innerHTML = '<div class="empty">유튜브 화제 영상을 아직 찾지 못했습니다.</div>';
+    return;
+  }
+
+  $('youtube-body').innerHTML = items.slice(0, 8).map(item => `
+    <div class="list-item">
+      <a href="${escapeHtml(safeUrl(item.link))}" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+      <div class="list-meta">${escapeHtml(item.source || 'YouTube')} · ${escapeHtml(formatDate(item.pubDate))}</div>
+    </div>
+  `).join('');
+}
+
+function renderNewsBody() {
+  const items = state.feeds.newsItems || [];
+  if (!changed('news-body', items)) return;
+
+  if (!items.length) {
+    $('news-body').innerHTML = '<div class="empty">뉴스를 불러오지 못했습니다.</div>';
+    return;
+  }
+
+  $('news-body').innerHTML = items.slice(0, 6).map(item => `
+    <div class="list-item">
+      <a href="${escapeHtml(safeUrl(item.link))}" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+      <div class="list-meta">${escapeHtml(formatDate(item.pubDate))}</div>
+    </div>
+  `).join('');
+}
+
+function renderTrendBody() {
+  const items = state.feeds.trendItems || [];
+  if (!changed('sns-body', items)) return;
+
+  if (!items.length) {
+    $('sns-body').innerHTML = '<div class="empty">트렌드 데이터를 불러오지 못했습니다.</div>';
+    return;
+  }
+
+  $('sns-body').innerHTML = items.slice(0, 10).map((item, index) => `
+    <div class="list-item">
+      <div style="display:flex;align-items:flex-start">
+        <span class="trend-rank">${index + 1}</span>
+        <div>
+          <div style="font-size:14px;line-height:1.6">${escapeHtml(item.title)}</div>
+          <div class="list-meta">${escapeHtml(item.traffic || '트래픽 정보 없음')}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildClaudeUpdate(override) {
+  if (override && typeof override === 'object') {
+    return {
+      title: override.title || 'Claude Code',
+      updated: override.updated || override.updated_at || '',
+      items: Array.isArray(override.items) ? override.items : textBlocks(override.content).slice(0, 3),
+      footer: override.footer || ''
+    };
+  }
+
+  const memory = state.slow.claudeMemoryStorebot || {};
+  const items = extractChangeBullets(memory.content, 3);
+  return {
+    title: 'Claude Code',
+    updated: memory.updated_at || state.slow.storebotCodeVersion || '',
+    items: items.length ? items : ['StoreBot 메모리 변경 이력이 아직 정리되지 않았습니다.'],
+    footer: memory.version ? `메모리 v${memory.version}` : `코드 ${shortHash(state.slow.storebotCodeVersion)}`
+  };
+}
+
+function buildOpenClawUpdate(override) {
+  if (override && typeof override === 'object') {
+    return {
+      title: override.title || 'OpenClaw',
+      updated: override.updated || override.updated_at || '',
+      items: Array.isArray(override.items) ? override.items : textBlocks(override.content).slice(0, 3),
+      footer: override.footer || ''
+    };
+  }
+
+  const monitorKeys = Object.keys(state.core.monitor || {}).filter(key => key !== 'main_pc');
+  const completedStats = getDashboardCompletedStats();
+  return {
+    title: 'OpenClaw',
+    updated: completedStats.latest ? completedStats.latest.toISOString() : '',
+    items: [
+      `${monitorKeys.length}개 앱/스코프를 원격 모니터링 경로로 묶었습니다.`,
+      completedStats.count ? `대시보드 완료 로그 ${completedStats.count}건이 누적되어 있습니다.` : '완료 로그가 아직 없습니다.',
+      completedStats.latest ? `최근 처리 시각은 ${formatDate(completedStats.latest)} 입니다.` : '최근 처리 시각을 아직 확인하지 못했습니다.'
+    ],
+    footer: '/monitor · /packhelper 기반 운영'
+  };
+}
+
+function buildCodexUpdate(override) {
+  if (override && typeof override === 'object') {
+    return {
+      title: override.title || 'Codex',
+      updated: override.updated || override.updated_at || '',
+      items: Array.isArray(override.items) ? override.items : textBlocks(override.content).slice(0, 3),
+      footer: override.footer || ''
+    };
+  }
+
+  return {
+    title: 'Codex',
+    updated: CODEX_RELEASE_DATE,
+    items: DEFAULT_CODEX_NOTES,
+    footer: '이번 현황판 개편 기준'
+  };
+}
+
+function renderUpdatesBody() {
+  const overrides = state.slow.agentUpdates || {};
+  const cards = [
+    buildClaudeUpdate(overrides.claude),
+    buildOpenClawUpdate(overrides.openclaw),
+    buildCodexUpdate(overrides.codex)
+  ];
+  if (!changed('updates-body', cards)) return;
+
+  $('updates-body').innerHTML = cards.map(card => `
+    <div class="update-card">
+      <div class="update-head">
+        <div class="update-title">${escapeHtml(card.title)}</div>
+        <div class="update-time">${escapeHtml(card.updated ? formatDate(card.updated) : '업데이트 대기')}</div>
+      </div>
+      <div class="update-list">
+        ${(card.items && card.items.length ? card.items : ['업데이트 내용 없음']).slice(0, 3).map(item => `
+          <div class="update-item">${escapeHtml(item)}</div>
+        `).join('')}
+      </div>
+      <div class="update-foot">${escapeHtml(card.footer || '')}</div>
+    </div>
+  `).join('');
+}
+
+function renderScheduleBody() {
+  const attendance = state.medium.attendance;
+  const summaryAttendance = state.medium.storebotSummary && state.medium.storebotSummary.attendance
+    ? state.medium.storebotSummary.attendance
+    : '';
+  const data = { attendance, summaryAttendance };
+  if (!changed('schedule-body', data)) return;
+
+  if (attendance && typeof attendance === 'object' && Object.keys(attendance).length) {
+    const rows = Object.values(attendance).map(entry => {
+      const name = firstText(entry.name, entry.worker, '?');
+      const checkIn = firstText(entry.time, entry.check_in, entry.checkin);
+      const status = firstText(entry.status, '');
+      return `
+        <div class="person-row">
+          <div class="person-name">${escapeHtml(name)}</div>
+          <div class="person-sub">${escapeHtml(checkIn ? formatTime(checkIn) : '시각 없음')}${status ? ` · ${escapeHtml(status)}` : ''}</div>
+        </div>
+      `;
+    }).join('');
+    $('schedule-body').innerHTML = `<div class="row-list">${rows}</div>`;
+    return;
+  }
+
+  if (summaryAttendance) {
+    $('schedule-body').innerHTML = `
+      <div class="brief-card alert">
+        <strong>AI 출퇴근 요약</strong>
+        ${multiLineParagraph(summaryAttendance)}
+      </div>
+    `;
+    return;
+  }
+
+  $('schedule-body').innerHTML = '<div class="empty">오늘 출퇴근 기록이 없습니다.</div>';
+}
+
+function renderTaskBody() {
+  const summary = state.medium.storebotSummary || {};
+  const content = firstText(summary.tasks, '민감 업무 메모가 없습니다.');
+  if (!changed('task-body', content)) return;
+
+  $('task-body').innerHTML = `
+    <div class="brief-card alert">
+      <strong>업무 대기 / 독촉 메모</strong>
+      ${multiLineParagraph(content)}
+    </div>
+  `;
+}
+
+function renderSettleBody() {
+  const settle = state.medium.settle;
+  if (!changed('settle-body', settle)) return;
+
+  if (!settle || !Array.isArray(settle.items) || !settle.items.length) {
+    $('settle-body').innerHTML = '<div class="empty">정산 데이터가 없습니다.</div>';
+    return;
+  }
+
+  $('settle-body').innerHTML = `
+    <div class="settle-head">${escapeHtml(settle.date || '')} · ${escapeHtml(String(settle.count || ''))}명 · 갱신 ${escapeHtml(settle.updated || '')}</div>
+    <div class="settle-grid">
+      ${settle.items.map(item => `
+        <div class="settle-item">
+          <div class="settle-name">${escapeHtml(item.name || '')}</div>
+          <div class="settle-amt">${escapeHtml(formatMoney(item.amount))}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderCrashBody() {
+  const monitor = state.core.monitor || {};
+  if (!changed('crash-body', monitor)) return;
+
+  const crashes = [];
+  Object.entries(monitor).forEach(([app, entry]) => {
+    if (!entry || !entry.crashes) return;
+    const list = Array.isArray(entry.crashes) ? entry.crashes : Object.values(entry.crashes);
+    list.forEach(crash => {
+      crashes.push({
+        app,
+        time: firstText(crash && (crash.time || crash.ts || crash.timestamp), ''),
+        msg: firstText(crash && (crash.message || crash.error || crash.msg), JSON.stringify(crash || {}))
+      });
+    });
+  });
+
+  crashes.sort((a, b) => {
+    const ta = toDate(a.time);
+    const tb = toDate(b.time);
+    return (tb ? tb.getTime() : 0) - (ta ? ta.getTime() : 0);
+  });
+
+  if (!crashes.length) {
+    $('crash-body').innerHTML = '<div class="empty">최근 크래시가 없습니다.</div>';
+    return;
+  }
+
+  $('crash-body').innerHTML = `<div class="crash-list">${
+    crashes.slice(0, 6).map(crash => `
+      <div class="crash-item">
+        <div class="crash-top">
+          <div class="crash-app">${escapeHtml(crash.app)}</div>
+          <div class="crash-time">${escapeHtml(formatDate(crash.time))}</div>
+        </div>
+        <div class="crash-msg">${escapeHtml(shorten(crash.msg, 180))}</div>
+      </div>
+    `).join('')
+  }</div>`;
+}
+
+function renderAll() {
+  renderHero();
+  renderSummaryStrip();
+  renderAppsBoard();
+  renderOpsBody();
+  renderBriefBody();
+  renderAiNewsBody();
+  renderNewsBody();
+  renderCommunityBody();
+  renderTrendBody();
+  renderYoutubeBody();
+  renderUpdatesBody();
+  renderScheduleBody();
+  renderTaskBody();
+  renderSettleBody();
+  renderCrashBody();
+}
+
+async function fb(path) {
+  const response = await fetch(`${FB}${path}.json`);
+  if (!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+
+async function optionalFb(path) {
+  try {
+    return await fb(path);
+  } catch (error) {
+    return null;
+  }
+}
+
+async function fetchProxyText(targetUrl) {
+  try {
+    const response = await fetch(targetUrl, { cache: 'no-store' });
+    if (response.ok) return response.text();
+  } catch (error) {}
+
+  for (let i = 0; i < PROXIES.length; i += 1) {
+    const idx = (proxyIndex + i) % PROXIES.length;
+    try {
+      const response = await fetch(PROXIES[idx] + encodeURIComponent(targetUrl), { cache: 'no-store' });
+      if (response.ok) {
+        proxyIndex = idx;
+        return response.text();
+      }
+    } catch (error) {}
+  }
+  throw new Error('proxy failed');
+}
+
+function readNamespacedTraffic(item) {
+  const candidates = Array.from(item.children || []);
+  const trafficNode = candidates.find(node => /approx_traffic$/i.test(node.tagName || ''));
+  return trafficNode && trafficNode.textContent ? trafficNode.textContent : '';
+}
+
+function parseFeedItems(text, sourceLabel = '') {
+  const doc = new DOMParser().parseFromString(text, 'text/xml');
+  const rssItems = Array.from(doc.querySelectorAll('item')).map(item => ({
+    title: item.querySelector('title') && item.querySelector('title').textContent ? item.querySelector('title').textContent : '',
+    link: item.querySelector('link') && item.querySelector('link').textContent ? item.querySelector('link').textContent : '#',
+    pubDate: firstText(
+      item.querySelector('pubDate') && item.querySelector('pubDate').textContent,
+      item.querySelector('published') && item.querySelector('published').textContent,
+      item.querySelector('updated') && item.querySelector('updated').textContent
+    ),
+    source: sourceLabel
+  })).filter(item => item.title);
+  if (rssItems.length) return rssItems;
+
+  return Array.from(doc.querySelectorAll('entry')).map(entry => ({
+    title: entry.querySelector('title') && entry.querySelector('title').textContent ? entry.querySelector('title').textContent : '',
+    link: entry.querySelector('link') && entry.querySelector('link').getAttribute('href') ? entry.querySelector('link').getAttribute('href') : '#',
+    pubDate: firstText(
+      entry.querySelector('published') && entry.querySelector('published').textContent,
+      entry.querySelector('updated') && entry.querySelector('updated').textContent
+    ),
+    source: sourceLabel
+  })).filter(item => item.title);
+}
+
+function sortFeedItems(items) {
+  return [...items].sort((a, b) => {
+    const ta = toDate(a.pubDate);
+    const tb = toDate(b.pubDate);
+    return (tb ? tb.getTime() : 0) - (ta ? ta.getTime() : 0);
+  });
+}
+
+async function fetchNewsItems() {
+  const sources = [
+    'https://news.google.com/rss/search?q=%22Claude+Code%22+OR+Codex+OR+Anthropic+OR+OpenAI+OR+Cursor+OR+Gemini+OR+%22AI+agent%22&hl=ko&gl=KR&ceid=KR:ko',
+    'https://news.google.com/rss/search?q=OpenAI+Anthropic+agent+coding+AI&hl=ko&gl=KR&ceid=KR:ko'
+  ];
+
+  for (const source of sources) {
+    try {
+      const text = await fetchProxyText(source);
+      const items = parseFeedItems(text, 'Google News');
+      if (items.length) return items;
+    } catch (error) {}
+  }
+
+  throw new Error('news fetch failed');
+}
+
+async function fetchCommunityItems() {
+  const sources = [
+    {
+      label: 'Hacker News',
+      url: 'https://hnrss.org/newest?q=%22Claude%20Code%22%20OR%20Codex%20OR%20Anthropic%20OR%20OpenAI%20OR%20Cursor%20OR%20MCP'
+    },
+    {
+      label: 'Reddit LocalLLaMA',
+      url: 'https://www.reddit.com/r/LocalLLaMA/hot/.rss'
+    }
+  ];
+  const collected = [];
+
+  for (const source of sources) {
+    try {
+      const text = await fetchProxyText(source.url);
+      collected.push(...parseFeedItems(text, source.label).slice(0, 5));
+    } catch (error) {}
+  }
+
+  const items = sortFeedItems(collected).slice(0, 10);
+  if (items.length) return items;
+  throw new Error('community fetch failed');
+}
+
+async function fetchTrendItems() {
+  const sources = [
+    'https://trends.google.com/trending/rss?geo=KR',
+    'https://trends.google.co.kr/trending/rss?geo=KR'
+  ];
+
+  for (const source of sources) {
+    try {
+      const text = await fetchProxyText(source);
+      const doc = new DOMParser().parseFromString(text, 'text/xml');
+      const items = Array.from(doc.querySelectorAll('item')).map(item => ({
+        title: item.querySelector('title') && item.querySelector('title').textContent ? item.querySelector('title').textContent : '',
+        traffic: readNamespacedTraffic(item)
+      })).filter(item => item.title);
+      if (items.length) return items;
+    } catch (error) {}
+  }
+
+  throw new Error('trend fetch failed');
+}
+
+async function fetchYoutubeItems() {
+  const sources = [
+    {
+      label: 'YouTube News',
+      url: 'https://news.google.com/rss/search?q=site:youtube.com+%22Claude+Code%22+OR+Codex+OR+Anthropic+OR+OpenAI+AI&hl=ko&gl=KR&ceid=KR:ko'
+    },
+    {
+      label: 'Video Search',
+      url: 'https://news.google.com/rss/search?q=youtube+%22AI+agent%22+OR+%22Claude+Code%22+OR+Codex&hl=ko&gl=KR&ceid=KR:ko'
+    }
+  ];
+
+  for (const source of sources) {
+    try {
+      const text = await fetchProxyText(source.url);
+      const items = parseFeedItems(text, source.label);
+      if (items.length) return items.slice(0, 10);
+    } catch (error) {}
+  }
+
+  throw new Error('youtube fetch failed');
+}
+
+function normalizePortalFeed(feed) {
+  if (!feed || typeof feed !== 'object') return null;
+  const normalized = {
+    newsItems: Array.isArray(feed.newsItems) ? feed.newsItems : [],
+    trendItems: Array.isArray(feed.trendItems) ? feed.trendItems : [],
+    communityItems: Array.isArray(feed.communityItems) ? feed.communityItems : [],
+    youtubeItems: Array.isArray(feed.youtubeItems) ? feed.youtubeItems : [],
+    voice_briefing: typeof feed.voice_briefing === 'string' ? feed.voice_briefing : ''
+  };
+  const total = normalized.newsItems.length + normalized.trendItems.length + normalized.communityItems.length + normalized.youtubeItems.length + (normalized.voice_briefing ? 1 : 0);
+  return total ? normalized : null;
+}
+
+async function loadPortalFeedsFromGemini() {
+  const cached = await optionalFb(PORTAL_FEED_PATH);
+  return normalizePortalFeed(cached);
+}
+
+async function loadPortalFeedsFromPublicSources() {
+  const [newsItems, trendItems, communityItems, youtubeItems] = await Promise.all([
+    fetchNewsItems().catch(() => null),
+    fetchTrendItems().catch(() => null),
+    fetchCommunityItems().catch(() => null),
+    fetchYoutubeItems().catch(() => null)
+  ]);
+
+  return normalizePortalFeed({
+    newsItems,
+    trendItems,
+    communityItems,
+    youtubeItems
+  });
+}
+
+async function loadPortalFeeds() {
+  const geminiFeed = await loadPortalFeedsFromGemini();
+  if (geminiFeed) return geminiFeed;
+  return loadPortalFeedsFromPublicSources();
+}
+
+async function loadCore() {
+  const [monitor, packStatus, heartbeat, aiApps, appHb, phoneHb] = await Promise.all([
+    optionalFb('/monitor'),
+    optionalFb('/packhelper/status'),
+    optionalFb('/packhelper/heartbeat'),
+    optionalFb('/packhelper/ai_monitor/apps'),
+    optionalFb('/packhelper/storebot_app_heartbeat'),
+    optionalFb('/packhelper/storebot_heartbeat_phone')
+  ]);
+
+  if (monitor) state.core.monitor = monitor;
+  if (packStatus) state.core.packStatus = packStatus;
+  if (heartbeat) state.core.heartbeat = heartbeat;
+  if (aiApps) state.core.aiApps = aiApps;
+  if (appHb) state.core.storebotAppHeartbeat = appHb;
+  if (phoneHb) state.core.storebotPhoneHeartbeat = phoneHb;
+}
+
+async function loadMedium() {
+  const today = todayKst();
+  const [storebotSummary, attendance, settle, portalFeeds] = await Promise.all([
+    optionalFb('/packhelper/storebot_summary'),
+    optionalFb(`/packhelper/storebot_attendance/${today}`),
+    optionalFb('/packhelper/excel_settle_data'),
+    loadPortalFeeds().catch(() => null)
+  ]);
+
+  if (storebotSummary) state.medium.storebotSummary = storebotSummary;
+  if (attendance) state.medium.attendance = attendance;
+  if (settle) state.medium.settle = settle;
+  if (portalFeeds) {
+    state.feeds.newsItems = portalFeeds.newsItems;
+    state.feeds.trendItems = portalFeeds.trendItems;
+    state.feeds.communityItems = portalFeeds.communityItems;
+    state.feeds.youtubeItems = portalFeeds.youtubeItems;
+    state.feeds.voice_briefing = portalFeeds.voice_briefing || '';
+
+    const btn = $('voice-brief-btn');
+    if (state.feeds.voice_briefing) {
+      btn.hidden = false;
+    } else {
+      btn.hidden = true;
+    }
+  }
+}
+
+async function loadSlow() {
+  const [weatherCache, sportsSummary, claudeMemoryStorebot, claudeMemoryInfra, dashboardCompleted, codeVersion, storebotCodeVersion, agentUpdates] = await Promise.all([
+    optionalFb('/packhelper/weather_cache'),
+    optionalFb('/packhelper/sports_summary'),
+    optionalFb('/packhelper/claude_memory/storebot'),
+    optionalFb('/packhelper/claude_memory/infra'),
+    optionalFb('/packhelper/dashboard_completed'),
+    optionalFb('/packhelper/code_version'),
+    optionalFb('/packhelper/storebot_code_version'),
+    optionalFb('/packhelper/agent_updates')
+  ]);
+
+  if (weatherCache) state.slow.weatherCache = weatherCache;
+  if (sportsSummary) state.slow.sportsSummary = sportsSummary;
+  if (claudeMemoryStorebot) state.slow.claudeMemoryStorebot = claudeMemoryStorebot;
+  if (claudeMemoryInfra) state.slow.claudeMemoryInfra = claudeMemoryInfra;
+  if (dashboardCompleted) state.slow.dashboardCompleted = dashboardCompleted;
+  if (codeVersion) state.slow.codeVersion = codeVersion;
+  if (storebotCodeVersion) state.slow.storebotCodeVersion = storebotCodeVersion;
+  if (agentUpdates) state.slow.agentUpdates = agentUpdates;
+}
+
+async function poll() {
+  if (!running) return;
+  renderClock();
+
+  const tasks = [loadCore()];
+  if (tick % 10 === 0) tasks.push(loadMedium());
+  if (tick % 60 === 0) tasks.push(loadSlow());
+
+  await Promise.allSettled(tasks);
+  state.meta.lastSyncAt = new Date();
+  renderAll();
+  renderClock();
+  tick += 1;
+}
+
+const synth = window.speechSynthesis;
+let currentUtterance = null;
+
+function speakBriefing() {
+  if (synth.speaking) {
+    synth.cancel();
+    updateVoiceBtn(false);
+    return;
+  }
+  const text = state.feeds.voice_briefing || state.summary;
+  if (!text) return;
+
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  currentUtterance.lang = 'ko-KR';
+  currentUtterance.rate = 1.0;
+  currentUtterance.pitch = 1.0;
+
+  currentUtterance.onstart = () => updateVoiceBtn(true);
+  currentUtterance.onend = () => updateVoiceBtn(false);
+  currentUtterance.onerror = () => {
+    synth.cancel();
+    updateVoiceBtn(false);
+  };
+
+  synth.speak(currentUtterance);
+}
+
+function updateVoiceBtn(speaking) {
+  const btn = $('voice-brief-btn');
+  const txt = $('voice-btn-text');
+  if (speaking) {
+    btn.classList.add('speaking');
+    txt.textContent = '중지하기';
+  } else {
+    btn.classList.remove('speaking');
+    txt.textContent = '브리핑 듣기';
+  }
+}
+
+$('voice-brief-btn').addEventListener('click', speakBriefing);
+
+$('toggle-private').addEventListener('click', () => {
+  uiState.privateHidden = !uiState.privateHidden;
+  localStorage.setItem(LOCAL_PRIVATE_KEY, String(uiState.privateHidden));
+  applyPrivacyState();
+  renderHero();
+  renderSummaryStrip();
+});
+
+$('refresh-now').addEventListener('click', () => {
+  tick = 0;
+  state.meta.lastSyncAt = null;
+  renderClock();
+  poll();
+});
+
+document.querySelectorAll('[data-tab-button]').forEach(button => {
+  button.addEventListener('click', () => {
+    const nextTab = button.dataset.tabButton;
+    if (!nextTab || nextTab === uiState.activeTab) return;
+    uiState.activeTab = nextTab;
+    localStorage.setItem(LOCAL_TAB_KEY, nextTab);
+    applyTabState();
+  });
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    running = false;
+  } else {
+    running = true;
+    tick = 0;
+    poll();
+  }
+});
+
+window.addEventListener('online', () => {
+  renderClock();
+  poll();
+});
+
+window.addEventListener('offline', renderClock);
+
+applyPrivacyState();
+applyTabState();
+renderClock();
+poll();
+setInterval(renderClock, 1000);
+setInterval(() => {
+  if (running) poll();
+}, INTERVAL_SEC * 1000);
+</script>
+</body>
+</html>

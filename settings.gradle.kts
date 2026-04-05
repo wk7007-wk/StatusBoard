@@ -1,2 +1,2 @@
-rootProject.name = "WorkSchedule"
+rootProject.name = "StatusBoard"
 include(":app")

@@ -7,14 +7,14 @@ plugins {
 }
 
 android {
-    namespace = "com.workschedule.app"
+    namespace = "com.statusboard.app"
     compileSdk = 33
 
     defaultConfig {
-        applicationId = "com.workschedule.app"
+        applicationId = "com.statusboard.app"
         minSdk = 26
         targetSdk = 33
-        versionCode = (System.currentTimeMillis() / 1000).toInt()
+        versionCode = (System.currentTimeMillis() / 60000).toInt()
         versionName = SimpleDateFormat("MMdd.HHmm").format(Date())
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

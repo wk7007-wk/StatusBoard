@@ -1,7 +1,11 @@
 # StatusBoard 코드맵
 
 ## 목적
-- `monitor.html` 기반 현황판을 Android WebView 앱으로 바로 띄우는 전용 프로젝트
+- `monitor.html` 기반 현황판 + 포털 읽을거리를 Android WebView 앱으로 바로 띄우는 전용 프로젝트
+- **0427 리브랜딩**: app_name "현황판" → "최저가사냥" (PriceHunt 통합 진로). java 패키지는 호환 유지(`com.workschedule.app`)
+- AndroidManifest 단순화: package 명시 + READ_EXTERNAL_STORAGE + Theme.AppCompat.NoActionBar
+- MainActivity.kt 100줄 축소(슬림 재작성)
+- index.html 168줄 확장(포털 읽을거리 + 상세 보기 강화)
 
 ## 핵심 파일
 - `app/src/main/java/com/workschedule/app/MainActivity.kt`

@@ -1,91 +1,35 @@
-package com.statusboard.app
-
-import android.content.Intent
+package com.workschedule.app
 import android.os.Bundle
-import android.util.Log
-import android.webkit.ConsoleMessage
-import android.webkit.WebChromeClient
-import android.webkit.WebResourceError
-import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
+import java.io.File
 
 class MainActivity : AppCompatActivity() {
-
-    private lateinit var webView: WebView
-    private val tag = "StatusBoard"
-    private val monitorUrl = "file:///android_asset/monitor.html"
-    private val fallbackUrl = "file:///android_asset/index.html"
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        webView = findViewById(R.id.webView)
-        setupWebView()
-        webView.loadUrl(monitorUrl)
-    }
-
-    private fun setupWebView() {
-        webView.settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
-            cacheMode = WebSettings.LOAD_DEFAULT
-            allowFileAccess = true
-            allowContentAccess = true
-            allowFileAccessFromFileURLs = true
-            allowUniversalAccessFromFileURLs = true
-            useWideViewPort = true
-            loadWithOverviewMode = true
-            setSupportZoom(false)
-        }
-
-        webView.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
-                val url = request?.url ?: return false
-                if (url.scheme == "http" || url.scheme == "https") {
-                    startActivity(Intent(Intent.ACTION_VIEW, url))
-                    return true
-                }
-                return false
-            }
-
-            override fun onReceivedError(
-                view: WebView?,
-                request: WebResourceRequest?,
-                error: WebResourceError?
-            ) {
-                super.onReceivedError(view, request, error)
-                if (request?.isForMainFrame == true) {
-                    Log.e(tag, "WebView load error: ${error?.description}")
-                    webView.loadUrl(fallbackUrl)
-                }
-            }
-
-            override fun onPageFinished(view: WebView?, url: String?) {
-                super.onPageFinished(view, url)
-                Log.d(tag, "Page loaded: $url")
-            }
-        }
-
-        webView.webChromeClient = object : WebChromeClient() {
-            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
-                consoleMessage?.let {
-                    Log.d(tag, "[JS] ${it.message()} (${it.sourceId()}:${it.lineNumber()})")
-                }
-                return true
-            }
-        }
-    }
-
-    override fun onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack()
+        val webView = WebView(this)
+        val settings = webView.settings
+        settings.javaScriptEnabled = true
+        settings.allowFileAccess = true
+        settings.allowContentAccess = true
+        settings.domStorageEnabled = true
+        webView.webViewClient = WebViewClient()
+        
+        // 폰의 다운로드 폴더에 있는 리포트 파일을 로드
+        val path = "/sdcard/Download/price_hunt.html"
+        val file = File(path)
+        
+        if (file.exists()) {
+            webView.loadUrl("file://" + path)
         } else {
-            super.onBackPressed()
+            val html = "<html><body style='background:#000;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;font-family:sans-serif;'>" +
+                       "<h1 style='color:#4f8;'>최저가 사냥 준비 완료 🎯</h1>" +
+                       "<p style='color:#888;'>CLI에서 검색을 실행하면 여기에 결과가 뜹니다.</p>" +
+                       "</body></html>"
+            webView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
         }
+        setContentView(webView)
     }
 }

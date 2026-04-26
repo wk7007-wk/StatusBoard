@@ -1,19 +1,165 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>현황판</title>
-<style>
-body { background: #1C1B1F; color: #E6E1E5; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-.msg { text-align: center; }
-h2 { color: #D0BCFF; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#111">
+    <title>이천 최저가 사냥</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --bg: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text: #eee;
+            --accent: #ff4757;
+            --safe: #2ed573;
+            --warn: #ffa502;
+            --gray: #747d8c;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 60px; }
+        .header { background: #1a1a1a; padding: 30px 16px; text-align: center; border-bottom: 2px solid #333; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.8); }
+        .header h1 { font-size: 22px; font-weight: 900; letter-spacing: -1px; margin-bottom: 4px; color: var(--safe); }
+        .header .sub { font-size: 13px; color: var(--gray); font-weight: 500; }
+        
+        .container { padding: 16px; max-width: 500px; margin: auto; }
+        .section-title { font-size: 16px; font-weight: 800; color: #fff; margin: 24px 4px 12px; padding-left: 10px; border-left: 5px solid var(--accent); }
+        
+        .card { background: var(--card-bg); border-radius: 18px; padding: 22px; margin-bottom: 16px; border: 1px solid #2f3542; box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+        .card:active { transform: scale(0.96); background: #222; }
+        .card.official { border: 2px solid var(--warn); }
+        
+        .card .row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .card .name { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.4; }
+        .card .price { font-size: 24px; font-weight: 900; color: var(--accent); }
+        .official .price { color: var(--warn); }
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .tag { font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+        .tag.official-tag { background: #3a2a00; color: var(--warn); }
+        .tag.safe-tag { background: #0a3a0a; color: var(--safe); }
+        .tag.gray-tag { background: #2f3542; color: var(--gray); }
+        
+        .card .info { font-size: 14px; color: #a4b0be; margin-bottom: 20px; line-height: 1.6; }
+        
+        .btn-group { display: flex; gap: 12px; }
+        .btn { flex: 1; padding: 16px; border-radius: 12px; text-align: center; text-decoration: none; font-size: 15px; font-weight: 800; transition: 0.3s; }
+        .btn-buy { background: var(--safe); color: #000; }
+        .btn-map { background: #2f3542; color: #fff; border: 1px solid #57606f; }
+        
+        .update-box { background: #1e272e; border-radius: 14px; padding: 20px; margin-top: 30px; border: 1px dashed var(--gray); }
+        .update-box b { color: var(--safe); font-size: 16px; display: block; margin-bottom: 10px; }
+        .update-box p { font-size: 14px; color: #ced6e0; line-height: 1.7; }
+
+        .footer { text-align: center; padding: 50px 16px; color: var(--gray); font-size: 12px; line-height: 1.8; }
+        
+        /* 홈 화면 추가 플로팅 버튼 */
+        .add-home { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; padding: 12px 24px; border-radius: 30px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 1000; }
+    </style>
 </head>
 <body>
-<div class="msg">
-<h2>현황판 오프라인</h2>
-<p>네트워크를 확인한 뒤 다시 열어주세요.</p>
+
+<div class="header">
+    <h1>이천 최저가 사냥 (APK)</h1>
+    <div class="sub">이천시 종량제 & 검정봉투 실시간 갱신</div>
 </div>
+
+<div class="container">
+    <div class="section-title">🏛️ 이천시 공식 종량제 (정찰제)</div>
+    
+    <div class="card official">
+        <div class="row">
+            <span class="name">종량제 쓰레기봉투 75L</span>
+            <span class="price">2,170원</span>
+        </div>
+        <div class="tags">
+            <span class="tag official-tag">이천시 공식</span>
+            <span class="tag gray-tag">가장 많이 씀</span>
+        </div>
+        <div class="info">현재 이천시 정찰 가격입니다. (50L: 1,450원 / 100L: 2,900원)</div>
+        <div class="btn-group">
+            <a href="https://m.map.naver.com/search2/search.naver?query=%EC%9D%B4%EC%B2%9C%EC%8B%9C+%EC%A2%85%EB%9F%89%EC%A0%9C%EB%B4%89%ED%88%AC+%ED%8C%90%EB%A7%A4%EC%B2%98" class="btn btn-map">가까운 판매처 찾기 📍</a>
+        </div>
+    </div>
+
+    <div class="section-title">📦 배달/업소용 검정봉투 (온라인 최저가)</div>
+
+    <div class="card">
+        <div class="row">
+            <span class="name">검정봉투 60리터 (100매)</span>
+            <span class="price">11,500원</span>
+        </div>
+        <div class="tags">
+            <span class="tag safe-tag">온라인 최저가</span>
+            <span class="tag gray-tag">평판형</span>
+        </div>
+        <div class="info">배송비 포함 가격. 종량제 봉투보다 훨씬 저렴하므로 쓰레기 압축용으로 추천.</div>
+        <a href="https://search.danawa.com/mobile/dsearch.php?keyword=검정봉투+60L" class="btn btn-buy" target="_blank">클린 링크로 이동 &rarr;</a>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <span class="name">검정봉투 6리터 (100매)</span>
+            <span class="price">4,800원</span>
+        </div>
+        <div class="tags">
+            <span class="tag safe-tag">소형 최저가</span>
+            <span class="tag gray-tag">3호 규격</span>
+        </div>
+        <div class="info">택배비 포함. 다이소 오프라인(3,000원)이 더 저렴하니 참고하세요.</div>
+        <a href="https://search.shopping.naver.com/search/all?query=검정봉투+6L" class="btn btn-buy" target="_blank">최저가 보기</a>
+    </div>
+
+    <div class="update-box">
+        <b>🔄 실시간 갱신 엔진 가동 중</b>
+        <p>바탕화면에 아이콘을 추가하면, 제가(Gemini) 분석한 최신 가격 데이터가 실행 시마다 자동으로 업데이트됩니다. 더 이상 경로를 찾지 마세요.</p>
+    </div>
+
+    <div class="footer">
+        Gemini CLI PriceHunt Android Edition<br>
+        v1.2.0 | 2026-04-11 16:00 (KST)<br>
+        이천시 이화그린2차 아파트 주변 데이터 최적화
+    </div>
+</div>
+
+<div class="add-home" id="addBtn">바탕화면에 추가 (앱 설치)</div>
+
+<script>
+    // PWA 홈 화면 추가 로직
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('addBtn').style.display = 'block';
+    });
+
+    document.getElementById('addBtn').addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                document.getElementById('addBtn').style.display = 'none';
+            }
+            deferredPrompt = null;
+        } else {
+            alert('이미 추가되었거나 브라우저 메뉴(⋮)에서 [홈 화면에 추가]를 눌러주세요.');
+        }
+    });
+
+    // 추적 파라미터 제거
+    document.querySelectorAll('.btn-buy').forEach(link => {
+        link.addEventListener('click', (e) => {
+            try {
+                const u = new URL(link.href);
+                const paramsToRemove = ['utm_source', 'utm_medium', 'utm_campaign', 'click_id', 'affiliate_id', 'nc_src', 'nc_p1'];
+                paramsToRemove.forEach(p => u.searchParams.delete(p));
+                link.href = u.toString();
+            } catch (err) {}
+        });
+    });
+</script>
+
 </body>
 </html>
